@@ -182,7 +182,7 @@ t21_dmesg() {
 echo "sbpipe test suite - $(date '+%Y-%m-%d %H:%M:%S')"
 echo "kernel : $(uname -r) ($(uname -m)), CPU: $(nproc)"
 echo "module : $KO"
-echo "         $(modinfo -F srcversion "$KO" 2>/dev/null | sed 's/^/srcversion /')"
+echo "         sha256 $(sha256sum "$KO" | cut -c1-16), $(modinfo -F description "$KO")"
 echo "debug  : $(zcat /proc/config.gz 2>/dev/null | grep -E '^CONFIG_(PROVE_LOCKING|DEBUG_ATOMIC_SLEEP|KASAN|DEBUG_KMEMLEAK)=y' | tr '\n' ' ')"
 
 if [ -w /sys/kernel/debug/kmemleak ]; then

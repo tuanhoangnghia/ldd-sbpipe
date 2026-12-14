@@ -1,0 +1,44 @@
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -133,20 +133,15 @@
+     if (len == 0)
+         return 0;
+ 
+-    if (mutex_lock_interruptible(&dev->lock))
+-        return -ERESTARTSYS;
+-
++    /* BUG(nolock): khong lay lock */
+     while (dev->count == 0) {
+         if (dev->nwriters == 0) {           /* rong va khong con ai ghi: EOF */
+-            mutex_unlock(&dev->lock);
+             return 0;
+         }
+         if (filp->f_flags & O_NONBLOCK) {
+-            mutex_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+         /* (R1) nha lock truoc khi ngu de tien trinh ghi vao duoc */
+-        mutex_unlock(&dev->lock);
+         /* (R2) ngu cho den khi co du lieu hoac khong con ai ghi */
+         if (wait_event_interruptible(dev->readq,
+                                      READ_ONCE(dev->count) > 0 ||
+@@ -154,19 +149,15 @@
+             return -ERESTARTSYS;
+         /* (R3) lay lai lock; vong while kiem tra lai dieu kien vi tien
+          * trinh doc khac co the da lay het du lieu truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
+-            return -ERESTARTSYS;
+     }
+ 
+     n = min_t(size_t, len, dev->count);
+     ret = sb_copy_out(dev, ubuf, n);
+     if (ret) {                              /* EFAULT: buffer giu nguyen */
+-        mutex_unlock(&dev->lock);
+         return ret;
+     }
+     dev->head = (dev->head + n) % capacity;
+     WRITE_ONCE(dev->count, dev->count - n);
+-    mutex_unlock(&dev->lock);
+ 
+     /* (R4) da giai phong n byte: danh thuc tien trinh ghi va poll(POLLOUT) */
+     wake_up_interruptible(&dev->writeq);

@@ -1,0 +1,38 @@
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -186,34 +186,26 @@
+     /* <= 64 byte: phai co du cho cho ca lan ghi, khong bao gio ghi mot phan */
+     need = (len <= SBPIPE_ATOMIC) ? len : 1;
+ 
+-    if (mutex_lock_interruptible(&dev->lock))
+-        return -ERESTARTSYS;
+-
++    /* BUG(nolock): khong lay lock */
+     while (capacity - dev->count < need) {
+         if (filp->f_flags & O_NONBLOCK) {
+-            mutex_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+         /* (W1) nha lock truoc khi ngu de tien trinh doc vao duoc */
+-        mutex_unlock(&dev->lock);
+         /* (W2) ngu cho den khi du cho trong */
+         if (wait_event_interruptible(dev->writeq,
+                                      capacity - READ_ONCE(dev->count) >= need))
+             return -ERESTARTSYS;
+         /* (W3) lay lai lock va kiem tra lai: tien trinh ghi khac co the
+          * da chiem cho trong truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
+-            return -ERESTARTSYS;
+     }
+ 
+     n = min_t(size_t, len, capacity - dev->count);
+     ret = sb_copy_in(dev, ubuf, n);
+     if (ret) {                              /* EFAULT: count khong doi */
+-        mutex_unlock(&dev->lock);
+         return ret;
+     }
+     WRITE_ONCE(dev->count, dev->count + n);
+-    mutex_unlock(&dev->lock);
+ 
+     /* (W4) co du lieu moi: danh thuc tien trinh doc va poll(POLLIN) */
+     wake_up_interruptible(&dev->readq);

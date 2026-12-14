@@ -8,7 +8,7 @@ KCC  ?= gcc-15
 
 obj-m := sbpipe.o
 
-BUG_VARIANTS := nolock sleep_in_lock spin_copy
+BUG_VARIANTS := nolock nolock_read nolock_write sleep_in_lock spin_copy
 
 all:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) CC=$(KCC) W=1 modules
