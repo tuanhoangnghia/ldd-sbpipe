@@ -1,0 +1,171 @@
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -41,7 +41,7 @@
+ struct sbpipe_device {
+     struct cdev cdev;
+     dev_t devt;
+-    struct mutex lock;              /* bao ve buf, head, count, nreaders, nwriters */
++    spinlock_t lock;                /* BUG(spin_copy): spinlock nhung copy_*_user co the ngu; bao ve buf, head, count, nreaders, nwriters */
+     wait_queue_head_t readq;        /* tien trinh doc cho du lieu (va poll POLLIN) */
+     wait_queue_head_t writeq;       /* tien trinh ghi cho cho trong (va poll POLLOUT) */
+     char *buf;                      /* ring buffer, capacity byte */
+@@ -90,13 +90,12 @@
+     filp->private_data = dev;
+     stream_open(inode, filp);       /* khong co vi tri file: lseek/pread -> ESPIPE */
+ 
+-    if (mutex_lock_interruptible(&dev->lock))
+-        return -ERESTARTSYS;
++    spin_lock(&dev->lock);
+     if (filp->f_mode & FMODE_READ)
+         dev->nreaders++;
+     if (filp->f_mode & FMODE_WRITE)
+         WRITE_ONCE(dev->nwriters, dev->nwriters + 1);
+-    mutex_unlock(&dev->lock);
++    spin_unlock(&dev->lock);
+ 
+     pr_debug("sbpipe: open minor %u (r=%u w=%u)\n",
+              MINOR(dev->devt), dev->nreaders, dev->nwriters);
+@@ -108,14 +107,14 @@
+     struct sbpipe_device *dev = filp->private_data;
+     bool last_writer = false;
+ 
+-    mutex_lock(&dev->lock);
++    spin_lock(&dev->lock);
+     if (filp->f_mode & FMODE_READ)
+         dev->nreaders--;
+     if (filp->f_mode & FMODE_WRITE) {
+         WRITE_ONCE(dev->nwriters, dev->nwriters - 1);
+         last_writer = (dev->nwriters == 0);
+     }
+-    mutex_unlock(&dev->lock);
++    spin_unlock(&dev->lock);
+ 
+     /* Khong con ai ghi: tien trinh doc dang ngu phai thuc day de tra ve 0. */
+     if (last_writer)
+@@ -133,20 +132,19 @@
+     if (len == 0)
+         return 0;
+ 
+-    if (mutex_lock_interruptible(&dev->lock))
+-        return -ERESTARTSYS;
++    spin_lock(&dev->lock);
+ 
+     while (dev->count == 0) {
+         if (dev->nwriters == 0) {           /* rong va khong con ai ghi: EOF */
+-            mutex_unlock(&dev->lock);
++            spin_unlock(&dev->lock);
+             return 0;
+         }
+         if (filp->f_flags & O_NONBLOCK) {
+-            mutex_unlock(&dev->lock);
++            spin_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+         /* (R1) nha lock truoc khi ngu de tien trinh ghi vao duoc */
+-        mutex_unlock(&dev->lock);
++        spin_unlock(&dev->lock);
+         /* (R2) ngu cho den khi co du lieu hoac khong con ai ghi */
+         if (wait_event_interruptible(dev->readq,
+                                      READ_ONCE(dev->count) > 0 ||
+@@ -154,19 +152,18 @@
+             return -ERESTARTSYS;
+         /* (R3) lay lai lock; vong while kiem tra lai dieu kien vi tien
+          * trinh doc khac co the da lay het du lieu truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
+-            return -ERESTARTSYS;
++        spin_lock(&dev->lock);
+     }
+ 
+     n = min_t(size_t, len, dev->count);
+     ret = sb_copy_out(dev, ubuf, n);
+     if (ret) {                              /* EFAULT: buffer giu nguyen */
+-        mutex_unlock(&dev->lock);
++        spin_unlock(&dev->lock);
+         return ret;
+     }
+     dev->head = (dev->head + n) % capacity;
+     WRITE_ONCE(dev->count, dev->count - n);
+-    mutex_unlock(&dev->lock);
++    spin_unlock(&dev->lock);
+ 
+     /* (R4) da giai phong n byte: danh thuc tien trinh ghi va poll(POLLOUT) */
+     wake_up_interruptible(&dev->writeq);
+@@ -186,34 +183,32 @@
+     /* <= 64 byte: phai co du cho cho ca lan ghi, khong bao gio ghi mot phan */
+     need = (len <= SBPIPE_ATOMIC) ? len : 1;
+ 
+-    if (mutex_lock_interruptible(&dev->lock))
+-        return -ERESTARTSYS;
++    spin_lock(&dev->lock);
+ 
+     while (capacity - dev->count < need) {
+         if (filp->f_flags & O_NONBLOCK) {
+-            mutex_unlock(&dev->lock);
++            spin_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+         /* (W1) nha lock truoc khi ngu de tien trinh doc vao duoc */
+-        mutex_unlock(&dev->lock);
++        spin_unlock(&dev->lock);
+         /* (W2) ngu cho den khi du cho trong */
+         if (wait_event_interruptible(dev->writeq,
+                                      capacity - READ_ONCE(dev->count) >= need))
+             return -ERESTARTSYS;
+         /* (W3) lay lai lock va kiem tra lai: tien trinh ghi khac co the
+          * da chiem cho trong truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
+-            return -ERESTARTSYS;
++        spin_lock(&dev->lock);
+     }
+ 
+     n = min_t(size_t, len, capacity - dev->count);
+     ret = sb_copy_in(dev, ubuf, n);
+     if (ret) {                              /* EFAULT: count khong doi */
+-        mutex_unlock(&dev->lock);
++        spin_unlock(&dev->lock);
+         return ret;
+     }
+     WRITE_ONCE(dev->count, dev->count + n);
+-    mutex_unlock(&dev->lock);
++    spin_unlock(&dev->lock);
+ 
+     /* (W4) co du lieu moi: danh thuc tien trinh doc va poll(POLLIN) */
+     wake_up_interruptible(&dev->readq);
+@@ -228,14 +223,14 @@
+     poll_wait(filp, &dev->readq, wait);
+     poll_wait(filp, &dev->writeq, wait);
+ 
+-    mutex_lock(&dev->lock);
++    spin_lock(&dev->lock);
+     if (dev->count > 0)
+         mask |= EPOLLIN | EPOLLRDNORM;
+     if (dev->count < capacity)
+         mask |= EPOLLOUT | EPOLLWRNORM;
+     if (dev->count == 0 && dev->nwriters == 0)
+         mask |= EPOLLHUP;                   /* read() se tra ve 0 ngay */
+-    mutex_unlock(&dev->lock);
++    spin_unlock(&dev->lock);
+     return mask;
+ }
+ 
+@@ -276,7 +271,7 @@
+             ret = -ENOMEM;
+             goto err_buf;
+         }
+-        mutex_init(&devices[i].lock);
++        spin_lock_init(&devices[i].lock);
+         init_waitqueue_head(&devices[i].readq);
+         init_waitqueue_head(&devices[i].writeq);
+         devices[i].head = 0;
+@@ -340,10 +335,8 @@
+     for (i = 0; i < DEVICE_COUNT; i++)
+         device_destroy(sbclass, devices[i].devt);
+     class_destroy(sbclass);
+-    for (i = 0; i < DEVICE_COUNT; i++) {
++    for (i = 0; i < DEVICE_COUNT; i++)
+         cdev_del(&devices[i].cdev);
+-        mutex_destroy(&devices[i].lock);
+-    }
+     unregister_chrdev_region(base_devt, DEVICE_COUNT);
+     sbpipe_free_buffers();
+     pr_info("sbpipe: unloaded\n");

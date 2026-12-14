@@ -1,0 +1,45 @@
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -145,17 +145,13 @@
+             mutex_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+-        /* (R1) nha lock truoc khi ngu de tien trinh ghi vao duoc */
+-        mutex_unlock(&dev->lock);
+-        /* (R2) ngu cho den khi co du lieu hoac khong con ai ghi */
++        /* BUG(sleep_in_lock): ngu trong khi van giu dev->lock */
+         if (wait_event_interruptible(dev->readq,
+                                      READ_ONCE(dev->count) > 0 ||
+-                                     READ_ONCE(dev->nwriters) == 0))
+-            return -ERESTARTSYS;
+-        /* (R3) lay lai lock; vong while kiem tra lai dieu kien vi tien
+-         * trinh doc khac co the da lay het du lieu truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
++                                     READ_ONCE(dev->nwriters) == 0)) {
++            mutex_unlock(&dev->lock);
+             return -ERESTARTSYS;
++        }
+     }
+ 
+     n = min_t(size_t, len, dev->count);
+@@ -194,16 +190,12 @@
+             mutex_unlock(&dev->lock);
+             return -EAGAIN;
+         }
+-        /* (W1) nha lock truoc khi ngu de tien trinh doc vao duoc */
+-        mutex_unlock(&dev->lock);
+-        /* (W2) ngu cho den khi du cho trong */
++        /* BUG(sleep_in_lock): ngu trong khi van giu dev->lock */
+         if (wait_event_interruptible(dev->writeq,
+-                                     capacity - READ_ONCE(dev->count) >= need))
+-            return -ERESTARTSYS;
+-        /* (W3) lay lai lock va kiem tra lai: tien trinh ghi khac co the
+-         * da chiem cho trong truoc */
+-        if (mutex_lock_interruptible(&dev->lock))
++                                     capacity - READ_ONCE(dev->count) >= need)) {
++            mutex_unlock(&dev->lock);
+             return -ERESTARTSYS;
++        }
+     }
+ 
+     n = min_t(size_t, len, capacity - dev->count);
