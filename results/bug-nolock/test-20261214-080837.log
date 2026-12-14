@@ -1,0 +1,292 @@
+sbpipe test suite - 2026-12-14 08:08:37
+kernel : 7.0.14-sbpipe (x86_64), CPU: 4
+module : ../build/nolock/sbpipe.ko
+         
+debug  : CONFIG_DEBUG_KMEMLEAK=y CONFIG_KASAN=y CONFIG_PROVE_LOCKING=y CONFIG_DEBUG_ATOMIC_SLEEP=y 
+
+=== [T01] nap module, tu tao /dev/sbpipe0 va /dev/sbpipe1  (Cau truc 1,2)
+  ok:   /proc/devices: sbpipe major=247 (cap phat dong)
+  ok:   crw------- 1 root root 247, 0 Dec 14 08:08 /dev/sbpipe0
+  ok:   /dev/sbpipe0 = (247,0)
+  ok:   /sys/class/sbpipe/sbpipe0: 247:0
+  ok:   crw------- 1 root root 247, 1 Dec 14 08:08 /dev/sbpipe1
+  ok:   /dev/sbpipe1 = (247,1)
+  ok:   /sys/class/sbpipe/sbpipe1: 247:1
+--- [T01] DAT (rc=0, 0.4 s)
+
+=== [T02] capacity: mac dinh 4096, tham so, gia tri sai  (Cau truc 3)
+  -- nap mac dinh (khong tham so)
+  ok:   /sys/module/sbpipe/parameters/capacity = 4096 (mong doi 4096)
+  ok:   /dev/sbpipe0: ghi khong chan duoc 4096 byte thi day, ghi them 1 byte -> Resource temporarily unavailable
+  ok:   /dev/sbpipe0: doc lai duoc 4096 byte
+  ok:   /dev/sbpipe1: ghi khong chan duoc 4096 byte thi day, ghi them 1 byte -> Resource temporarily unavailable
+  ok:   /dev/sbpipe1: doc lai duoc 4096 byte
+  -- nap lai voi capacity=1000
+  ok:   /sys/module/sbpipe/parameters/capacity = 1000 (mong doi 1000)
+  ok:   /dev/sbpipe0: ghi khong chan duoc 1000 byte thi day, ghi them 1 byte -> Resource temporarily unavailable
+  ok:   /dev/sbpipe0: doc lai duoc 1000 byte
+  ok:   /dev/sbpipe1: ghi khong chan duoc 1000 byte thi day, ghi them 1 byte -> Resource temporarily unavailable
+  ok:   /dev/sbpipe1: doc lai duoc 1000 byte
+  -- capacity=10 (< 64, khong du cho mot lan ghi nguyen tu) phai bi tu choi
+  ok:   insmod capacity=10: insmod: ERROR: could not insert module ../build/nolock/sbpipe.ko: Invalid parameters
+  ok:   dmesg: [  177.787417] sbpipe: capacity=10 khong hop le (64..1048576)
+  ok:   nap lai mac dinh, capacity=4096
+--- [T02] DAT (rc=0, 2.3 s)
+
+=== [T03] hai thiet bi khong dung chung trang thai  (Cau truc 3)
+  ok:   ghi 12 byte vao sbpipe0 -> 12
+  ok:   sbpipe1 van rong (read khong chan -> Resource temporarily unavailable)
+  ok:   ghi tiep cho day sbpipe0 (them 4084 byte, poll = IN)
+  ok:   sbpipe0 day nhung ghi 1 byte vao sbpipe1 van thanh cong ngay (1)
+  ok:   doc lai dung byte 'y' tu sbpipe1
+  ok:   read() tren sbpipe1 rong dang ngu (state=S)
+  ok:   sau khi doc 4096 byte va ghi 3 byte tren sbpipe0, reader sbpipe1 van ngu
+  ok:   ghi 's1' vao sbpipe1 -> reader sbpipe1 thuc day, nhan 2 byte
+--- [T03] DAT (rc=0, 0.7 s)
+
+=== [T04] stream_open: lseek/pread/pwrite -> ESPIPE  (Cau truc 4)
+  ok:   lseek(fd, 0, SEEK_SET) = -1, errno = Illegal seek
+  ok:   lseek(fd, 10, SEEK_CUR) = -1, errno = Illegal seek
+  ok:   lseek(fd, 0, SEEK_END) = -1, errno = Illegal seek
+  ok:   pwrite(..., offset 0) -> Illegal seek
+  ok:   pread(..., offset 0) -> Illegal seek
+--- [T04] DAT (rc=0, 0.1 s)
+
+=== [T05] read() co du lieu: toi da n byte, cu truoc, xoa  (Hanh vi 1)
+  ok:   write("ABCDEFGHIJ") = 10
+  ok:   read(4) = 4 "ABCD" (byte cu nhat truoc)
+  ok:   write("KLM") = 3
+  ok:   read(100) = 9 "EFGHIJKLM" (tra ve toi da so byte dang co)
+  ok:   doc tiep -> EAGAIN: byte da doc bi xoa khoi buffer
+--- [T05] DAT (rc=0, 0.1 s)
+
+=== [T06] so sanh voi mo hinh ring buffer (200000 thao tac)  (Hanh vi 1,4,6,10)
+  ok:   200000 thao tac ngau nhien (96992 write, 97338 read thanh cong, 5670 EAGAIN dung du doan)
+  ok:   tong 14350659 byte da ghi = 3504 vong ring buffer; noi dung, gia tri tra ve, poll deu khop mo hinh
+--- [T06] DAT (rc=0, 2.1 s)
+
+=== [T07] read() ngu khi rong va con writer  (Hanh vi 2)
+  ok:   buffer rong, con 1 writer: read() chua tra ve sau 300 ms, thread state=S
+  ok:   ghi "wake" tu tien trinh khac
+  ok:   read() thuc day sau 1.0 ms, tra ve 4 byte "wake"
+--- [T07] DAT (rc=0, 0.4 s)
+
+=== [T08] read() tra ve 0 khi rong va het writer  (Hanh vi 3)
+  ok:   chi co reader (khong ai mo de ghi): read() = 0 ngay (0.2 ms)
+  ok:   mo writer, ghi "tail" roi dong writer
+  ok:   du lieu con lai van doc duoc: read() = 4 "tail"
+  ok:   het du lieu, khong con writer: read() = 0 (EOF)
+  ok:   mo lai writer: read() ngu (state=S)
+  ok:   dong writer cuoi cung -> read() dang ngu thuc day, tra ve 0 sau 0.9 ms
+--- [T08] DAT (rc=0, 0.4 s)
+
+=== [T09] write() luu nhieu nhat co the, tra ve so byte  (Hanh vi 4)
+  ok:   buffer rong: write(3996) = 3996 (luu het)
+  ok:   con trong 100 byte: write(1000) = 100 sau 0.1 ms (luu 100 byte, khong ngu)
+  ok:   buffer day (poll = IN)
+  ok:   doc lai 4096 byte: 3996 'A' roi 100 'B' dung thu tu
+--- [T09] DAT (rc=0, 0.1 s)
+
+=== [T10] write() ngu khi day den khi co cho  (Hanh vi 5)
+  ok:   ghi day buffer (4096 byte)
+  ok:   buffer day: write(10) chua tra ve sau 300 ms, state=S
+  ok:   tien trinh khac doc 10 byte
+  ok:   write() thuc day sau 0.9 ms, tra ve 10
+  ok:   10 byte moi nam cuoi buffer
+--- [T10] DAT (rc=0, 0.4 s)
+
+=== [T11] write() <= 64 byte luu tron mot lan  (Hanh vi 6)
+  ok:   con trong 30 byte
+  ok:   write(64) khong chan -> Resource temporarily unavailable (khong ghi mot phan)
+  ok:   write(31) khong chan -> Resource temporarily unavailable
+  ok:   write(65) (> 64 byte) = 30: duoc phep ghi mot phan
+  ok:   buffer chi tang dung 30 byte (doc lai 4096)
+  ok:   lai de trong 30 byte, writer chan goi write(64)
+  ok:   write(64) ngu (state=S)
+  ok:   doc 20 byte -> trong 50
+  ok:   trong 50 < 64: write(64) van ngu, khong ghi mot phan
+  ok:   doc them 14 byte -> trong 64
+  ok:   write(64) tra ve 64
+  ok:   64 byte 'X' nam lien nhau o cuoi buffer
+  ok:   de trong dung 64 byte
+  ok:   write(64) khong chan = 64
+--- [T11] DAT (rc=0, 0.7 s)
+
+=== [T12] O_NONBLOCK -> EAGAIN  (Hanh vi 7)
+  ok:   rong, con writer: read() = -1, errno=Resource temporarily unavailable (0.24 ms)
+  ok:   day: write(1) = -1, errno=Resource temporarily unavailable (0.04 ms)
+  ok:   day: write(1000) = -1, errno=Resource temporarily unavailable
+  ok:   fd mo chan, fcntl(F_SETFL, O_NONBLOCK): write = Resource temporarily unavailable
+--- [T12] DAT (rc=0, 0.1 s)
+
+=== [T13] tin hieu khi dang ngu -> -ERESTARTSYS  (Hanh vi 8)
+  ok:   read() ngu tren buffer rong
+  ok:   SIGUSR1 (khong SA_RESTART): read() = -1, errno=Interrupted system call
+  ok:   SIGUSR1 (SA_RESTART): handler da chay, read() tu khoi dong lai va tiep tuc ngu
+  ok:   ghi "ok" -> read() tra ve 2: driver tra -ERESTARTSYS chu khong phai -EINTR
+  ok:   write() ngu tren buffer day (4096 byte)
+  ok:   SIGUSR1 (khong SA_RESTART): write() = -1, errno=Interrupted system call
+  ok:   SIGUSR1 (SA_RESTART): write() tu khoi dong lai va tiep tuc ngu
+  ok:   doc 3 byte -> write() tra ve 3
+  ok:   buffer co dung 4096 byte, chi lan write thanh cong duoc luu
+--- [T13] DAT (rc=0, 2.0 s)
+
+=== [T14] con tro user sai -> EFAULT, buffer khong doi  (Hanh vi 9)
+  ok:   buffer chua "hello"
+  ok:   write(con tro 0x8, 10) = -1, errno=Bad address
+  ok:   write(10 byte hop le + 30 byte khong hop le, 40) -> Bad address
+  ok:   write(100 byte hop le + 900 khong hop le, 1000) -> Bad address
+  ok:   read(con tro 0x8, 5) = -1, errno=Bad address
+  ok:   read(2 byte hop le + 3 khong hop le, 5) -> Bad address
+  ok:   sau 5 lan loi, buffer van dung "hello" (read = 5 "hello")
+  ok:   khong co byte rac nao duoc them vao
+--- [T14] DAT (rc=0, 0.1 s)
+
+=== [T15] poll(): POLLIN/POLLOUT dung trang thai, danh thuc  (Hanh vi 10)
+  ok:   rong:           poll = OUT (khong doc duoc, ghi duoc)
+  ok:   ghi 10 byte
+  ok:   10 byte:        poll = IN|OUT
+  ok:   day:            poll = IN (khong con cho trong)
+  ok:   doc 1 byte
+  ok:   capacity-1:     poll = IN|OUT (con 1 byte trong)
+  ok:   poll(POLLIN, 5 s) tren buffer rong dang ngu
+  ok:   ghi 1 byte tu thread khac
+  ok:   ghi 1 byte -> poll tra ve IN sau 0.8 ms
+  ok:   doc lai byte do
+  ok:   poll(POLLOUT, 5 s) tren buffer day dang ngu
+  ok:   doc 1 byte tu thread khac
+  ok:   doc 1 byte -> poll tra ve OUT sau 0.7 ms
+  ok:   rong va khong con writer: poll = HUP (read se tra ve 0)
+--- [T15] DAT (rc=0, 0.7 s)
+
+=== [T16] nha lock truoc khi ngu (phia danh thuc vao duoc)  (Dung dan 2)
+  ok:   writer ngu tren buffer day
+  ok:   trong khi writer ngu, read(10) cua tien trinh khac xong sau 1.06 ms (lock da duoc nha)
+  ok:   writer duoc danh thuc, write() = 10
+  ok:   poll() tra ve IN ngay (0.15 ms)
+  ok:   reader ngu tren buffer rong
+  ok:   trong khi reader ngu, write(3) xong sau 1.05 ms
+  ok:   reader duoc danh thuc, read() = 3
+  ok:   reader 0 ngu
+  ok:   reader 1 ngu
+  ok:   reader 2 ngu
+  ok:   reader 3 ngu
+  ok:   ghi 4 byte
+  ok:   reader 0 nhan 1 byte 'z' sau 2.4 ms
+  ok:   reader 1 nhan 1 byte 'y' sau 1.0 ms
+  ok:   reader 2 nhan 1 byte 'w' sau 0.7 ms
+  ok:   reader 3 nhan 1 byte 'x' sau 1.0 ms
+--- [T16] DAT (rc=0, 1.2 s)
+
+=== [T17] stress 4 luong ghi + 4 luong doc, 60 s  (Dung dan 1; HV 6)
+sbstress: /dev/sbpipe0, 4 luong ghi + 4 luong doc, 60 giay
+          moi ban ghi 60 byte, moi read() xin k*60 byte (k = 1..8)
+  [ 10s] da ghi 322.4 MB, da doc 1339.0 MB, loi=21133313
+  [ 20s] da ghi 649.2 MB, da doc 2680.4 MB, loi=42258987
+  [ 30s] da ghi 982.3 MB, da doc 4048.4 MB, loi=63811934
+  [ 40s] da ghi 1355.2 MB, da doc 5571.7 MB, loi=87803694
+  [ 50s] da ghi 1592.9 MB, da doc 6537.2 MB, loi=103030114
+  [ 60s] da ghi 1889.9 MB, da doc 7760.4 MB, loi=122307389
+  LOI: 4/4 reader khong nhan duoc EOF sau 15 s (bi treo trong read)
+ket qua sau 75.7 s:
+  writer 0: 7880814 ban ghi
+  writer 1: 7922680 ban ghi
+  writer 2: 7907015 ban ghi
+  writer 3: 7788116 ban ghi
+  reader 0: 49114142 ban ghi
+  reader 1: 48993822 ban ghi
+  reader 2: 48590342 ban ghi
+  reader 3: 48270775 ban ghi
+  tong ghi: 31498625 ban ghi, 1889917500 byte
+  tong doc: 194969146 ban ghi, 11698148760 byte
+  mat=24409744  doc_hai_lan=5070984  hong/tron=182809291  read_le=0  sai_thu_tu=820731  write_loi=0  io=0  la=0
+  loi dau tien: ban ghi hong: magic=d67213b0 wid=37943 len=19189/60 seq=3462989995
+STRESS: KHONG DAT
+--- [T17] KHONG DAT (rc=1, 75.9 s)
+
+=== [T18] stress 4 tien trinh ghi + 4 tien trinh doc, 20 s  (Dung dan 1)
+sbstress: /dev/sbpipe1, 4 tien trinh ghi + 4 tien trinh doc, 20 giay
+          moi ban ghi 52 byte, moi read() xin k*52 byte (k = 1..8)
+  [ 10s] da ghi 292.1 MB, da doc 1193.9 MB, loi=21614344
+  [ 20s] da ghi 576.4 MB, da doc 2345.7 MB, loi=42465744
+  LOI: 4/4 reader khong nhan duoc EOF sau 15 s (bi treo trong read)
+ket qua sau 35.3 s:
+  writer 0: 2735256 ban ghi
+  writer 1: 2793220 ban ghi
+  writer 2: 2795873 ban ghi
+  writer 3: 2761213 ban ghi
+  reader 0: 27010932 ban ghi
+  reader 1: 25896184 ban ghi
+  reader 2: 26552625 ban ghi
+  reader 3: 27246777 ban ghi
+  tong ghi: 11085562 ban ghi, 576449224 byte
+  tong doc: 106706543 ban ghi, 5548740236 byte
+  mat=8420750  doc_hai_lan=5018168  hong/tron=99023575  read_le=0  sai_thu_tu=359691  write_loi=0  io=0  la=0
+  loi dau tien: ban ghi bi doc hai lan: wid=0 seq=17
+STRESS: KHONG DAT
+--- [T18] KHONG DAT (rc=1, 35.4 s)
+
+=== [T19] stress ghi 16..64 byte xen ke, kiem tra khong tron  (Hanh vi 6; DD 1)
+sbstress: /dev/sbpipe0, 4 luong ghi + 1 luong doc, 20 giay
+          ban ghi dai ngau nhien 16..64 byte, read() ngau nhien 1..4096 byte
+  [ 10s] da ghi 390.0 MB, da doc 0.0 MB, loi=2
+  [ 20s] da ghi 809.0 MB, da doc 0.0 MB, loi=2
+ket qua sau 20.1 s:
+  writer 0: 5156535 ban ghi
+  writer 1: 4994978 ban ghi
+  writer 2: 5013621 ban ghi
+  writer 3: 5058879 ban ghi
+  reader 0: 1 ban ghi
+  tong ghi: 20224013 ban ghi, 808955409 byte
+  tong doc: 1 ban ghi, 1675 byte
+  mat=20224013  doc_hai_lan=0  hong/tron=2  read_le=0  sai_thu_tu=0  write_loi=0  io=0  la=0
+  loi dau tien: ban ghi hong: magic=53425052 wid=3 len=64/64 seq=1532
+STRESS: KHONG DAT
+--- [T19] KHONG DAT (rc=1, 20.3 s)
+
+=== [T20] rmmod khi con file mo; go sach sau khi dong  (Hanh vi 11)
+  ok:   mo /dev/sbpipe0 (fd 7), refcnt=2
+  ok:   rmmod bi tu choi: rmmod: ERROR: Module sbpipe is in use
+  ok:   module van con trong lsmod
+  ok:   dong fd 7, refcnt=0
+  ok:   rmmod thanh cong
+  ok:   khong con trong lsmod
+  ok:   khong con /sys/module/sbpipe
+  ok:   khong con /dev/sbpipe0, /dev/sbpipe1
+  ok:   khong con /sys/class/sbpipe
+  ok:   major da duoc tra lai (khong con trong /proc/devices)
+  ok:   kmemleak: khong co vung nho nao cua sbpipe bi ro ri
+--- [T20] DAT (rc=0, 10.9 s)
+
+=== [T21] dmesg/taint ca lan chay: khong oops/BUG/WARNING  (Dung dan 2,3)
+  ok:   dmesg tu dau lan chay (run-20261214-080837) khong co Oops/BUG/WARNING/lockdep/KASAN/hung task
+  ok:   /proc/sys/kernel/tainted=4096 (chi co co O: module ngoai cay nguon)
+  ok:   /proc/lockdep_stats: debug_locks=1 (lockdep van bat, khong phat hien loi khoa)
+--- [T21] DAT (rc=0, 0.0 s)
+
+================ TONG KET ================
+T01  DAT        nap module, tu tao /dev/sbpipe0 va /dev/sbpipe1
+T02  DAT        capacity: mac dinh 4096, tham so, gia tri sai
+T03  DAT        hai thiet bi khong dung chung trang thai
+T04  DAT        stream_open: lseek/pread/pwrite -> ESPIPE
+T05  DAT        read() co du lieu: toi da n byte, cu truoc, xoa
+T06  DAT        so sanh voi mo hinh ring buffer (200000 thao tac)
+T07  DAT        read() ngu khi rong va con writer
+T08  DAT        read() tra ve 0 khi rong va het writer
+T09  DAT        write() luu nhieu nhat co the, tra ve so byte
+T10  DAT        write() ngu khi day den khi co cho
+T11  DAT        write() <= 64 byte luu tron mot lan
+T12  DAT        O_NONBLOCK -> EAGAIN
+T13  DAT        tin hieu khi dang ngu -> -ERESTARTSYS
+T14  DAT        con tro user sai -> EFAULT, buffer khong doi
+T15  DAT        poll(): POLLIN/POLLOUT dung trang thai, danh thuc
+T16  DAT        nha lock truoc khi ngu (phia danh thuc vao duoc)
+T17  KHONG DAT  stress 4 luong ghi + 4 luong doc, 60 s
+T18  KHONG DAT  stress 4 tien trinh ghi + 4 tien trinh doc, 20 s
+T19  KHONG DAT  stress ghi 16..64 byte xen ke, kiem tra khong tron
+T20  DAT        rmmod khi con file mo; go sach sau khi dong
+T21  DAT        dmesg/taint ca lan chay: khong oops/BUG/WARNING
+------------------------------------------
+DAT: 18 / 21   KHONG DAT: 3
+log  : results/bug-nolock/test-20261214-080837.log
+dmesg: results/bug-nolock/dmesg-20261214-080837.log

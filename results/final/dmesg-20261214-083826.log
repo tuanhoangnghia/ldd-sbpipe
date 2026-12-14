@@ -1,0 +1,54 @@
+[   24.487620] sbpipe-test: BEGIN run-20261214-083826
+[   24.510492] sbpipe: loading out-of-tree module taints kernel.
+[   24.519775] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[   24.574327] sbpipe-test: BEGIN run-20261214-083826/T01
+[   24.699330] sbpipe-test: END run-20261214-083826/T01
+[   24.735670] sbpipe-test: BEGIN run-20261214-083826/T02
+[   24.757844] sbpipe: unloaded
+[   24.866242] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[   24.942940] sbpipe: unloaded
+[   25.056819] sbpipe: loaded, major=247, 2 devices, capacity=1000
+[   25.105735] sbpipe: unloaded
+[   25.194831] sbpipe: capacity=10 khong hop le (64..1048576)
+[   25.340703] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[   25.381569] sbpipe-test: END run-20261214-083826/T02
+[   25.421386] sbpipe-test: BEGIN run-20261214-083826/T03
+[   26.074977] sbpipe-test: END run-20261214-083826/T03
+[   26.112849] sbpipe-test: BEGIN run-20261214-083826/T04
+[   26.141638] sbpipe-test: END run-20261214-083826/T04
+[   26.172046] sbpipe-test: BEGIN run-20261214-083826/T05
+[   26.200663] sbpipe-test: END run-20261214-083826/T05
+[   26.229040] sbpipe-test: BEGIN run-20261214-083826/T06
+[   26.699628] sbpipe-test: END run-20261214-083826/T06
+[   26.727374] sbpipe-test: BEGIN run-20261214-083826/T07
+[   27.059671] sbpipe-test: END run-20261214-083826/T07
+[   27.095405] sbpipe-test: BEGIN run-20261214-083826/T08
+[   27.439207] sbpipe-test: END run-20261214-083826/T08
+[   27.479151] sbpipe-test: BEGIN run-20261214-083826/T09
+[   27.510347] sbpipe-test: END run-20261214-083826/T09
+[   27.541179] sbpipe-test: BEGIN run-20261214-083826/T10
+[   27.876109] sbpipe-test: END run-20261214-083826/T10
+[   27.903947] sbpipe-test: BEGIN run-20261214-083826/T11
+[   28.546917] sbpipe-test: END run-20261214-083826/T11
+[   28.580065] sbpipe-test: BEGIN run-20261214-083826/T12
+[   28.611646] sbpipe-test: END run-20261214-083826/T12
+[   28.639999] sbpipe-test: BEGIN run-20261214-083826/T13
+[   30.492842] sbpipe-test: END run-20261214-083826/T13
+[   30.524380] sbpipe-test: BEGIN run-20261214-083826/T14
+[   30.553244] sbpipe-test: END run-20261214-083826/T14
+[   30.583171] sbpipe-test: BEGIN run-20261214-083826/T15
+[   31.221617] sbpipe-test: END run-20261214-083826/T15
+[   31.256431] sbpipe-test: BEGIN run-20261214-083826/T16
+[   32.204080] sbpipe-test: END run-20261214-083826/T16
+[   32.246140] sbpipe-test: BEGIN run-20261214-083826/T17
+[   92.369302] sbpipe-test: END run-20261214-083826/T17
+[   92.399031] sbpipe-test: BEGIN run-20261214-083826/T18
+[  112.470616] sbpipe-test: END run-20261214-083826/T18
+[  112.503754] sbpipe-test: BEGIN run-20261214-083826/T19
+[  132.692440] sbpipe-test: END run-20261214-083826/T19
+[  132.799106] sbpipe-test: BEGIN run-20261214-083826/T20
+[  132.995306] sbpipe: unloaded
+[  144.610813] sbpipe-test: END run-20261214-083826/T20
+[  144.782220] sbpipe-test: BEGIN run-20261214-083826/T21
+[  145.055353] sbpipe-test: END run-20261214-083826/T21
+[  145.144031] sbpipe-test: END run-20261214-083826

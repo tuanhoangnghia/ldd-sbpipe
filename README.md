@@ -13,7 +13,7 @@ Module tạo hai thiết bị `/dev/sbpipe0`, `/dev/sbpipe1`; mỗi thiết bị
 |---|---|
 | `sbpipe.c` | mã nguồn driver |
 | `Makefile` | build module (`make`), build các phiên bản lỗi (`make bugs`) |
-| `bugs/*.patch` | 3 phiên bản cố ý có lỗi: `nolock` (bỏ lock), `sleep_in_lock` (ngủ khi giữ mutex), `spin_copy` (copy_*_user khi giữ spinlock) |
+| `bugs/*.patch` | phiên bản cố ý có lỗi: `nolock` (bỏ lock trong read/write), `nolock_read`, `nolock_write` (chỉ bỏ ở một phía, dùng để khoanh vùng lỗi), `sleep_in_lock` (ngủ khi giữ mutex), `spin_copy` (copy_*_user khi giữ spinlock) |
 | `tests/sbtest.c` | test chức năng T03–T16, mỗi test là một lệnh con |
 | `tests/sbstress.c` | stress test nhiều luồng / nhiều tiến trình, dữ liệu tự kiểm chứng (T17–T19) |
 | `tests/run_tests.sh` | script duy nhất chạy toàn bộ T01–T21, theo dõi dmesg, mã thoát 0 khi tất cả đạt |
@@ -36,7 +36,7 @@ Trên máy có cây nguồn kernel đã build (ở đây là WSL2, `~/linux-7.0.
 ```sh
 make                      # = make -C ~/linux-7.0.14 M=$PWD CC=gcc-15 W=1 modules
 make KDIR=/duong/dan/kernel KCC=gcc   # neu kernel o cho khac / build bang gcc khac
-make bugs                 # build/nolock, build/sleep_in_lock, build/spin_copy
+make bugs                 # build/<ten_bien_the>/sbpipe.ko cho moi file bugs/*.patch
 ```
 
 Với Ubuntu dùng kernel của bản phân phối: `make KDIR=/lib/modules/$(uname -r)/build KCC=gcc`.
