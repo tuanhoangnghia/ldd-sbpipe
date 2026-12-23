@@ -1,0 +1,54 @@
+[  325.541946] sbpipe-test: BEGIN run-20261223-114452
+[  325.589335] sbpipe-test: BEGIN run-20261223-114452/T01
+[  325.817797] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  326.395978] sbpipe-test: END run-20261223-114452/T01
+[  326.533235] sbpipe-test: BEGIN run-20261223-114452/T02
+[  326.609960] sbpipe: unloaded
+[  326.818511] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  327.006826] sbpipe: unloaded
+[  327.199070] sbpipe: loaded, major=247, 2 devices, capacity=1000
+[  327.390084] sbpipe: unloaded
+[  327.578716] sbpipe: capacity=10 khong hop le (64..1048576)
+[  327.939839] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  328.117748] sbpipe-test: END run-20261223-114452/T02
+[  328.371220] sbpipe-test: BEGIN run-20261223-114452/T03
+[  329.104094] sbpipe-test: END run-20261223-114452/T03
+[  329.241056] sbpipe-test: BEGIN run-20261223-114452/T04
+[  329.408782] sbpipe-test: END run-20261223-114452/T04
+[  329.609142] sbpipe-test: BEGIN run-20261223-114452/T05
+[  329.762186] sbpipe-test: END run-20261223-114452/T05
+[  329.911615] sbpipe-test: BEGIN run-20261223-114452/T06
+[  332.104197] sbpipe-test: END run-20261223-114452/T06
+[  332.242444] sbpipe-test: BEGIN run-20261223-114452/T07
+[  332.709505] sbpipe-test: END run-20261223-114452/T07
+[  332.837582] sbpipe-test: BEGIN run-20261223-114452/T08
+[  333.292802] sbpipe-test: END run-20261223-114452/T08
+[  333.447064] sbpipe-test: BEGIN run-20261223-114452/T09
+[  333.577940] sbpipe-test: END run-20261223-114452/T09
+[  333.720189] sbpipe-test: BEGIN run-20261223-114452/T10
+[  334.243458] sbpipe-test: END run-20261223-114452/T10
+[  334.409101] sbpipe-test: BEGIN run-20261223-114452/T11
+[  335.151212] sbpipe-test: END run-20261223-114452/T11
+[  335.276166] sbpipe-test: BEGIN run-20261223-114452/T12
+[  335.399496] sbpipe-test: END run-20261223-114452/T12
+[  335.550118] sbpipe-test: BEGIN run-20261223-114452/T13
+[  337.554814] sbpipe-test: END run-20261223-114452/T13
+[  337.695686] sbpipe-test: BEGIN run-20261223-114452/T14
+[  337.803462] sbpipe-test: END run-20261223-114452/T14
+[  338.030896] sbpipe-test: BEGIN run-20261223-114452/T15
+[  338.788214] sbpipe-test: END run-20261223-114452/T15
+[  338.945545] sbpipe-test: BEGIN run-20261223-114452/T16
+[  340.014398] sbpipe-test: END run-20261223-114452/T16
+[  340.149545] sbpipe-test: BEGIN run-20261223-114452/T17
+[  416.151683] sbpipe-test: END run-20261223-114452/T17
+[  417.058507] sbpipe-test: BEGIN run-20261223-114452/T18
+[  452.949188] sbpipe-test: END run-20261223-114452/T18
+[  453.067626] sbpipe-test: BEGIN run-20261223-114452/T19
+[  473.211935] sbstress (1932) used greatest stack depth: 24520 bytes left
+[  473.311169] sbpipe-test: END run-20261223-114452/T19
+[  473.438478] sbpipe-test: BEGIN run-20261223-114452/T20
+[  473.700290] sbpipe: unloaded
+[  485.807727] sbpipe-test: END run-20261223-114452/T20
+[  485.938331] sbpipe-test: BEGIN run-20261223-114452/T21
+[  486.193885] sbpipe-test: END run-20261223-114452/T21
+[  486.352918] sbpipe-test: END run-20261223-114452

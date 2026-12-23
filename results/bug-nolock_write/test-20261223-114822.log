@@ -1,0 +1,20 @@
+insmod build/nolock_write/sbpipe.ko
+sbstress: /dev/sbpipe0, 4 luong ghi + 4 luong doc, 30 giay
+          moi ban ghi 60 byte, moi read() xin k*60 byte (k = 1..8)
+  [ 10s] da ghi 48.3 MB, da doc 48.5 MB, loi=76069
+  [ 20s] da ghi 76.1 MB, da doc 76.4 MB, loi=114324
+  [ 30s] da ghi 93.6 MB, da doc 93.9 MB, loi=134909
+ket qua sau 30.1 s:
+  writer 0: 497934 ban ghi
+  writer 1: 373786 ban ghi
+  writer 2: 341325 ban ghi
+  writer 3: 346181 ban ghi
+  reader 0: 400149 ban ghi
+  reader 1: 363956 ban ghi
+  reader 2: 398464 ban ghi
+  reader 3: 401960 ban ghi
+  tong ghi: 1559226 ban ghi, 93553560 byte
+  tong doc: 1564529 ban ghi, 93871740 byte
+  mat=129574  doc_hai_lan=310  hong/tron=134567  read_le=0  sai_thu_tu=32  write_loi=0  io=0  la=0
+  loi dau tien: ban ghi hong: magic=dabb18f9 wid=40061 len=24127/60 seq=3265462497
+STRESS: KHONG DAT

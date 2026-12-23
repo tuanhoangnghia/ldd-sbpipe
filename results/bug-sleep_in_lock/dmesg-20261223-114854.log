@@ -1,0 +1,53 @@
+[  567.651079] sbpipe-test: BEGIN run-20261223-114854
+[  567.661949] sbpipe-test: BEGIN run-20261223-114854/T01
+[  567.713863] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  567.850151] sbpipe-test: END run-20261223-114854/T01
+[  567.879511] sbpipe-test: BEGIN run-20261223-114854/T02
+[  567.903092] sbpipe: unloaded
+[  568.003807] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  568.051705] sbpipe: unloaded
+[  568.136135] sbpipe: loaded, major=247, 2 devices, capacity=1000
+[  568.185390] sbpipe: unloaded
+[  568.280333] sbpipe: capacity=10 khong hop le (64..1048576)
+[  568.396675] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  568.445751] sbpipe-test: END run-20261223-114854/T02
+[  568.494173] sbpipe-test: BEGIN run-20261223-114854/T03
+[  588.569552] sbpipe-test: END run-20261223-114854/T03
+[  588.667754] sbpipe-test: BEGIN run-20261223-114854/T04
+[  588.741473] sbpipe-test: END run-20261223-114854/T04
+[  588.821553] sbpipe-test: BEGIN run-20261223-114854/T05
+[  588.929955] sbpipe-test: END run-20261223-114854/T05
+[  589.018370] sbpipe-test: BEGIN run-20261223-114854/T06
+[  589.554986] sbpipe-test: END run-20261223-114854/T06
+[  589.586095] sbpipe-test: BEGIN run-20261223-114854/T07
+[  609.620897] sbpipe-test: END run-20261223-114854/T07
+[  609.654012] sbpipe-test: BEGIN run-20261223-114854/T08
+[  629.679357] sbpipe-test: END run-20261223-114854/T08
+[  629.712889] sbpipe-test: BEGIN run-20261223-114854/T09
+[  629.745574] sbpipe-test: END run-20261223-114854/T09
+[  629.775802] sbpipe-test: BEGIN run-20261223-114854/T10
+[  649.804588] sbpipe-test: END run-20261223-114854/T10
+[  649.838198] sbpipe-test: BEGIN run-20261223-114854/T11
+[  669.876694] sbpipe-test: END run-20261223-114854/T11
+[  669.934869] sbpipe-test: BEGIN run-20261223-114854/T12
+[  669.966128] sbpipe-test: END run-20261223-114854/T12
+[  670.000016] sbpipe-test: BEGIN run-20261223-114854/T13
+[  690.062795] sbpipe-test: END run-20261223-114854/T13
+[  690.243780] sbpipe-test: BEGIN run-20261223-114854/T14
+[  690.313181] sbpipe-test: END run-20261223-114854/T14
+[  690.407748] sbpipe-test: BEGIN run-20261223-114854/T15
+[  691.161579] sbpipe-test: END run-20261223-114854/T15
+[  691.237534] sbpipe-test: BEGIN run-20261223-114854/T16
+[  692.663217] sbpipe-test: END run-20261223-114854/T16
+[  692.738768] sbpipe-test: BEGIN run-20261223-114854/T17
+[  728.020615] sbpipe-test: END run-20261223-114854/T17
+[  728.108703] sbpipe-test: BEGIN run-20261223-114854/T18
+[  763.486471] sbpipe-test: END run-20261223-114854/T18
+[  763.575511] sbpipe-test: BEGIN run-20261223-114854/T19
+[  798.968864] sbpipe-test: END run-20261223-114854/T19
+[  799.060850] sbpipe-test: BEGIN run-20261223-114854/T20
+[  799.332269] sbpipe: unloaded
+[  810.245446] sbpipe-test: END run-20261223-114854/T20
+[  810.355322] sbpipe-test: BEGIN run-20261223-114854/T21
+[  810.549294] sbpipe-test: END run-20261223-114854/T21
+[  810.622020] sbpipe-test: END run-20261223-114854

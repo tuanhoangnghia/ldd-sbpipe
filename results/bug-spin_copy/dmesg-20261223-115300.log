@@ -1,0 +1,2380 @@
+[  813.163459] sbpipe-test: BEGIN run-20261223-115300
+[  813.202505] sbpipe-test: BEGIN run-20261223-115300/T01
+[  813.357841] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  813.705753] sbpipe-test: END run-20261223-115300/T01
+[  813.792107] sbpipe-test: BEGIN run-20261223-115300/T02
+[  813.844319] sbpipe: unloaded
+[  814.411464] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  814.505633] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  814.505633] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 2996, name: sbtest
+[  814.505633] preempt_count: 1, expected: 0
+[  814.505633] RCU nest depth: 0, expected: 0
+[  814.521491] 1 lock held by sbtest/2996:
+[  814.521555]  #0: ffffffffc01f0248 (&devices[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc6/0x530 [sbpipe]
+[  814.522347] CPU: 0 UID: 0 PID: 2996 Comm: sbtest Tainted: G           O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  814.522356] Tainted: [O]=OOT_MODULE
+[  814.522357] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  814.522403] Call Trace:
+[  814.522403]  <TASK>
+[  814.522403]  dump_stack_lvl+0x5d/0x80
+[  814.522403]  __might_resched.cold+0x1a7/0x21f
+[  814.522403]  ? lock_acquire+0x192/0x300
+[  814.522403]  ? __pfx___might_resched+0x10/0x10
+[  814.522403]  ? do_raw_spin_lock+0x123/0x260
+[  814.522403]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  814.522403]  __might_fault+0x61/0x140
+[  814.522403]  _copy_from_user+0x26/0xa0
+[  814.522403]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  814.522403]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  814.522403]  ? __lock_acquire+0x455/0x1b80
+[  814.522403]  ? selinux_file_permission+0x3bf/0x530
+[  814.522403]  vfs_write+0x1c6/0x1000
+[  814.522403]  ? __pfx_vfs_write+0x10/0x10
+[  814.522403]  ? do_raw_spin_unlock+0x54/0x250
+[  814.522403]  ? _raw_spin_unlock+0x1e/0x40
+[  814.522403]  ? do_fcntl+0x5ac/0x1270
+[  814.522403]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  814.522403]  ? __pfx_do_fcntl+0x10/0x10
+[  814.522403]  ? __pfx___file_has_perm+0x10/0x10
+[  814.522403]  ksys_write+0x17d/0x200
+[  814.522403]  ? __pfx_ksys_write+0x10/0x10
+[  814.522403]  ? __x64_sys_fcntl+0x108/0x1c0
+[  814.522403]  ? do_syscall_64+0x87/0x6a0
+[  814.522403]  ? lockdep_hardirqs_on_prepare+0xd7/0x190
+[  814.522403]  do_syscall_64+0xf3/0x6a0
+[  814.522403]  ? exc_page_fault+0xa2/0xc0
+[  814.522403]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  814.522403] RIP: 0033:0x7fd718b16574
+[  814.522403] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  814.522403] RSP: 002b:00007ffc894831c8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  814.522403] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fd718b16574
+[  814.522403] RDX: 00000000000003e8 RSI: 00007ffc894831d0 RDI: 0000000000000003
+[  814.522403] RBP: 0000000000000003 R08: 0000000000000075 R09: 0000000000000000
+[  814.522403] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffc894831d0
+[  814.522403] R13: 0000000000008801 R14: 00007ffc89483610 R15: 0000560c7fd1903f
+[  814.522403]  </TASK>
+
+[  814.522403] =============================
+[  814.522403] [ BUG: Invalid wait context ]
+[  814.522403] 7.0.14-sbpipe #1 Tainted: G        W  O       
+[  814.522403] -----------------------------
+[  814.522403] sbtest/2996 is trying to lock:
+[  814.522403] ffff88802714ef40 (&mm->mmap_lock){++++}-{4:4}, at: __might_fault+0x96/0x140
+[  814.522403] other info that might help us debug this:
+[  814.522403] context-{5:5}
+[  814.522403] 1 lock held by sbtest/2996:
+[  814.522403]  #0: ffffffffc01f0248 (&devices[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc6/0x530 [sbpipe]
+[  814.522403] stack backtrace:
+[  814.522403] CPU: 0 UID: 0 PID: 2996 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  814.522403] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  814.522403] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  814.522403] Call Trace:
+[  814.522403]  <TASK>
+[  814.522403]  dump_stack_lvl+0x5d/0x80
+[  814.522403]  __lock_acquire+0xf34/0x1b80
+[  814.522403]  lock_acquire+0x192/0x300
+[  814.522403]  ? __might_fault+0x96/0x140
+[  814.522403]  ? lock_acquire+0x192/0x300
+[  814.522403]  ? __pfx___might_resched+0x10/0x10
+[  814.522403]  ? do_raw_spin_lock+0x123/0x260
+[  814.522403]  __might_fault+0xc0/0x140
+[  814.522403]  ? __might_fault+0x96/0x140
+[  814.522403]  ? __might_fault+0x96/0x140
+[  814.522403]  _copy_from_user+0x26/0xa0
+[  814.522403]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  814.522403]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  814.522403]  ? __lock_acquire+0x455/0x1b80
+[  814.522403]  ? selinux_file_permission+0x3bf/0x530
+[  814.522403]  vfs_write+0x1c6/0x1000
+[  814.522403]  ? __pfx_vfs_write+0x10/0x10
+[  814.522403]  ? do_raw_spin_unlock+0x54/0x250
+[  814.522403]  ? _raw_spin_unlock+0x1e/0x40
+[  814.522403]  ? do_fcntl+0x5ac/0x1270
+[  814.522403]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  814.522403]  ? __pfx_do_fcntl+0x10/0x10
+[  814.522403]  ? __pfx___file_has_perm+0x10/0x10
+[  814.522403]  ksys_write+0x17d/0x200
+[  814.522403]  ? __pfx_ksys_write+0x10/0x10
+[  814.522403]  ? __x64_sys_fcntl+0x108/0x1c0
+[  814.522403]  ? do_syscall_64+0x87/0x6a0
+[  814.522403]  ? lockdep_hardirqs_on_prepare+0xd7/0x190
+[  814.522403]  do_syscall_64+0xf3/0x6a0
+[  814.522403]  ? exc_page_fault+0xa2/0xc0
+[  814.522403]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  814.522403] RIP: 0033:0x7fd718b16574
+[  814.522403] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  814.522403] RSP: 002b:00007ffc894831c8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  814.522403] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fd718b16574
+[  814.522403] RDX: 00000000000003e8 RSI: 00007ffc894831d0 RDI: 0000000000000003
+[  814.522403] RBP: 0000000000000003 R08: 0000000000000075 R09: 0000000000000000
+[  814.522403] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffc894831d0
+[  814.522403] R13: 0000000000008801 R14: 00007ffc89483610 R15: 0000560c7fd1903f
+[  814.522403]  </TASK>
+[  814.815621] sbpipe: unloaded
+[  815.246305] sbpipe: loaded, major=247, 2 devices, capacity=1000
+[  815.322732] sbpipe: unloaded
+[  815.871860] sbpipe: capacity=10 khong hop le (64..1048576)
+[  816.500502] sbpipe: loaded, major=247, 2 devices, capacity=4096
+[  816.606439] sbpipe-test: END run-20261223-115300/T02
+[  816.716841] sbpipe-test: BEGIN run-20261223-115300/T03
+[  816.768159] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  816.768159] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3031, name: sbtest
+[  816.768159] preempt_count: 1, expected: 0
+[  816.768159] RCU nest depth: 0, expected: 0
+[  816.768159] INFO: lockdep is turned off.
+[  816.768159] CPU: 2 UID: 0 PID: 3031 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  816.768159] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  816.768159] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  816.768159] Call Trace:
+[  816.768159]  <TASK>
+[  816.768159]  dump_stack_lvl+0x5d/0x80
+[  816.768159]  __might_resched.cold+0x1a7/0x21f
+[  816.768159]  ? __pfx___might_resched+0x10/0x10
+[  816.768159]  ? do_raw_spin_lock+0x123/0x260
+[  816.768159]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  816.768159]  __might_fault+0x61/0x140
+[  816.768159]  _copy_from_user+0x26/0xa0
+[  816.768159]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  816.768159]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  816.768159]  ? selinux_file_permission+0x3bf/0x530
+[  816.768159]  ? kasan_quarantine_put+0xdd/0x220
+[  816.768159]  vfs_write+0x1c6/0x1000
+[  816.768159]  ? do_sys_openat2+0xf8/0x170
+[  816.768159]  ? kmem_cache_free+0xf2/0x4f0
+[  816.768159]  ? __pfx_vfs_write+0x10/0x10
+[  816.768159]  ? do_sys_openat2+0xf8/0x170
+[  816.768159]  ? __pfx_do_sys_openat2+0x10/0x10
+[  816.768159]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  816.768159]  ? trace_hardirqs_on+0x19/0x1a0
+[  816.768159]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  816.768159]  ksys_write+0x17d/0x200
+[  816.768159]  ? __pfx_ksys_write+0x10/0x10
+[  816.768159]  ? do_syscall_64+0x87/0x6a0
+[  816.768159]  do_syscall_64+0xf3/0x6a0
+[  816.768159]  ? exc_page_fault+0xa2/0xc0
+[  816.768159]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  816.768159] RIP: 0033:0x7fb4c3c3d574
+[  816.768159] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  816.768159] RSP: 002b:00007ffc234ac568 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  816.768159] RAX: ffffffffffffffda RBX: 00007ffc234ad630 RCX: 00007fb4c3c3d574
+[  816.768159] RDX: 000000000000000c RSI: 000055f909136394 RDI: 0000000000000003
+[  816.768159] RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+[  816.768159] R10: 0000000000000000 R11: 0000000000000202 R12: 000055f909136088
+[  816.768159] R13: 000055f909136032 R14: 0000000000000005 R15: 00007fb4c3d79000
+[  816.768159]  </TASK>
+[  817.599860] sbpipe-test: END run-20261223-115300/T03
+[  817.676128] sbpipe-test: BEGIN run-20261223-115300/T04
+[  817.718942] sbpipe-test: END run-20261223-115300/T04
+[  817.769107] sbpipe-test: BEGIN run-20261223-115300/T05
+[  817.836658] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  817.836658] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3059, name: sbtest
+[  817.849210] preempt_count: 1, expected: 0
+[  817.850047] RCU nest depth: 0, expected: 0
+[  817.850047] INFO: lockdep is turned off.
+[  817.850047] CPU: 1 UID: 0 PID: 3059 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  817.850047] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  817.850047] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  817.850047] Call Trace:
+[  817.850047]  <TASK>
+[  817.850047]  dump_stack_lvl+0x5d/0x80
+[  817.850047]  __might_resched.cold+0x1a7/0x21f
+[  817.850047]  ? __pfx___might_resched+0x10/0x10
+[  817.850047]  ? do_raw_spin_lock+0x123/0x260
+[  817.850047]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  817.850047]  __might_fault+0x61/0x140
+[  817.850047]  _copy_from_user+0x26/0xa0
+[  817.850047]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  817.850047]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  817.850047]  ? selinux_file_permission+0x3bf/0x530
+[  817.850047]  ? kasan_quarantine_put+0xdd/0x220
+[  817.850047]  vfs_write+0x1c6/0x1000
+[  817.850047]  ? do_sys_openat2+0xf8/0x170
+[  817.850047]  ? kmem_cache_free+0xf2/0x4f0
+[  817.850047]  ? __pfx_vfs_write+0x10/0x10
+[  817.850047]  ? do_sys_openat2+0xf8/0x170
+[  817.850047]  ? __pfx_do_sys_openat2+0x10/0x10
+[  817.850047]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  817.850047]  ? trace_hardirqs_on+0x19/0x1a0
+[  817.850047]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  817.850047]  ksys_write+0x17d/0x200
+[  817.850047]  ? __pfx_ksys_write+0x10/0x10
+[  817.850047]  ? do_syscall_64+0x87/0x6a0
+[  817.850047]  do_syscall_64+0xf3/0x6a0
+[  817.850047]  ? exc_page_fault+0xa2/0xc0
+[  817.850047]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  817.850047] RIP: 0033:0x7f8d495a8574
+[  817.850047] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  817.850047] RSP: 002b:00007fff8ba30468 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  817.850047] RAX: ffffffffffffffda RBX: 000055958eab2032 RCX: 00007f8d495a8574
+[  817.850047] RDX: 000000000000000a RSI: 000055958eab20f2 RDI: 0000000000000003
+[  817.850047] RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+[  817.850047] R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000004
+[  817.850047] R13: 0000000000000000 R14: 000055958eab4b58 R15: 00007f8d496e4000
+[  817.850047]  </TASK>
+[  817.872771] sbpipe-test: END run-20261223-115300/T05
+[  818.077261] sbpipe-test: BEGIN run-20261223-115300/T06
+[  818.840238] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  818.841078] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3074, name: sbtest
+[  818.841078] preempt_count: 1, expected: 0
+[  818.841078] RCU nest depth: 0, expected: 0
+[  818.841078] INFO: lockdep is turned off.
+[  818.841078] CPU: 1 UID: 0 PID: 3074 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  818.841078] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  818.841078] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  818.841078] Call Trace:
+[  818.841078]  <TASK>
+[  818.841078]  dump_stack_lvl+0x5d/0x80
+[  818.841078]  __might_resched.cold+0x1a7/0x21f
+[  818.841078]  ? __pfx___might_resched+0x10/0x10
+[  818.841078]  ? do_raw_spin_lock+0x123/0x260
+[  818.841078]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  818.841078]  __might_fault+0x61/0x140
+[  818.841078]  _copy_from_user+0x26/0xa0
+[  818.841078]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  818.841078]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  818.841078]  ? selinux_file_permission+0x3bf/0x530
+[  818.841078]  vfs_write+0x1c6/0x1000
+[  818.841078]  ? __pfx_vfs_write+0x10/0x10
+[  818.841078]  ? ktime_get+0x9c/0x1f0
+[  818.841078]  ? lapic_next_event+0x10/0x20
+[  818.841078]  ? clockevents_program_event+0x1f2/0x580
+[  818.841078]  ? ktime_get_update_offsets_now+0xbd/0x350
+[  818.841078]  ? do_raw_spin_unlock+0x54/0x250
+[  818.841078]  ksys_write+0x17d/0x200
+[  818.841078]  ? __pfx_ksys_write+0x10/0x10
+[  818.841078]  ? irqentry_exit+0xd2/0x660
+[  818.841078]  ? do_syscall_64+0x87/0x6a0
+[  818.841078]  do_syscall_64+0xf3/0x6a0
+[  818.841078]  ? __irq_exit_rcu+0x3c/0xf0
+[  818.841078]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  818.841078] RIP: 0033:0x7fc46cb94574
+[  818.841078] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  818.841078] RSP: 002b:00007ffc3880c3e8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  818.841078] RAX: ffffffffffffffda RBX: 000055c01430d2a0 RCX: 00007fc46cb94574
+[  818.841078] RDX: 00000000000000fa RSI: 00007ffc3880c450 RDI: 0000000000000003
+[  818.841078] RBP: 00007fc46ca756c8 R08: 0000000000000e6f R09: 0000000000000506
+[  818.841078] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000000003ca
+[  818.841078] R13: 0000000000018a50 R14: 00000000000000fa R15: 0000000000000191
+[  818.841078]  </TASK>
+[  819.789338] sbpipe-test: END run-20261223-115300/T06
+[  819.921981] sbpipe-test: BEGIN run-20261223-115300/T07
+[  820.328672] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  820.328932] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3089, name: sbtest
+[  820.328932] preempt_count: 1, expected: 0
+[  820.345401] RCU nest depth: 0, expected: 0
+[  820.345927] INFO: lockdep is turned off.
+[  820.345927] CPU: 3 UID: 0 PID: 3089 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  820.345927] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  820.345927] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  820.345927] Call Trace:
+[  820.345927]  <TASK>
+[  820.345927]  dump_stack_lvl+0x5d/0x80
+[  820.345927]  __might_resched.cold+0x1a7/0x21f
+[  820.345927]  ? __pfx___might_resched+0x10/0x10
+[  820.345927]  ? do_raw_spin_lock+0x123/0x260
+[  820.345927]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  820.345927]  __might_fault+0x61/0x140
+[  820.345927]  _copy_from_user+0x26/0xa0
+[  820.345927]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  820.345927]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  820.345927]  ? __pfx_vmf_insert_pfn_prot+0x10/0x10
+[  820.345927]  ? read_hpet+0x20c/0x220
+[  820.345927]  ? trace_hardirqs_on+0x19/0x1a0
+[  820.345927]  ? selinux_file_permission+0x3bf/0x530
+[  820.345927]  vfs_write+0x1c6/0x1000
+[  820.345927]  ? lock_release+0x24f/0x300
+[  820.345927]  ? __pfx_vfs_write+0x10/0x10
+[  820.345927]  ? lock_acquire+0x2c0/0x300
+[  820.345927]  ? lock_release+0x24f/0x300
+[  820.345927]  ? lock_release+0x24f/0x300
+[  820.345927]  ? __fget_files+0x1af/0x2f0
+[  820.345927]  ksys_write+0x17d/0x200
+[  820.345927]  ? __pfx_ksys_write+0x10/0x10
+[  820.345927]  ? do_syscall_64+0x87/0x6a0
+[  820.345927]  do_syscall_64+0xf3/0x6a0
+[  820.345927]  ? exc_page_fault+0xa2/0xc0
+[  820.345927]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  820.345927] RIP: 0033:0x7f6189f475ad
+[  820.345927] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  820.345927] RSP: 002b:00007fff8d235040 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  820.345927] RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00007f6189f475ad
+[  820.345927] RDX: 0000000000000004 RSI: 000055832a24015d RDI: 0000000000000003
+[  820.345927] RBP: 00007fff8d235060 R08: 0000000000000000 R09: 0000000000000000
+[  820.345927] R10: 00007f618a043000 R11: 0000000000000293 R12: 00007fff8d235090
+[  820.345927] R13: 00007fff8d2350e0 R14: 000055832a24003f R15: 00000000073bceea
+[  820.345927]  </TASK>
+[  820.563589] sbpipe-test: END run-20261223-115300/T07
+[  820.680040] sbpipe-test: BEGIN run-20261223-115300/T08
+[  821.082140] sbpipe-test: END run-20261223-115300/T08
+[  821.194628] sbpipe-test: BEGIN run-20261223-115300/T09
+[  821.311371] sbpipe-test: END run-20261223-115300/T09
+[  821.371574] sbpipe-test: BEGIN run-20261223-115300/T10
+[  821.426160] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  821.426160] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3130, name: sbtest
+[  821.426160] preempt_count: 1, expected: 0
+[  821.442137] RCU nest depth: 0, expected: 0
+[  821.443040] INFO: lockdep is turned off.
+[  821.443040] CPU: 1 UID: 0 PID: 3130 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  821.443040] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  821.443040] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  821.443040] Call Trace:
+[  821.443040]  <TASK>
+[  821.443040]  dump_stack_lvl+0x5d/0x80
+[  821.443040]  __might_resched.cold+0x1a7/0x21f
+[  821.443040]  ? __pfx___might_resched+0x10/0x10
+[  821.443040]  ? do_raw_spin_lock+0x123/0x260
+[  821.443040]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  821.443040]  __might_fault+0x61/0x140
+[  821.443040]  _copy_from_user+0x26/0xa0
+[  821.443040]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  821.443040]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  821.443040]  ? selinux_file_permission+0x3bf/0x530
+[  821.443040]  ? kasan_quarantine_put+0xdd/0x220
+[  821.443040]  vfs_write+0x1c6/0x1000
+[  821.443040]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  821.443040]  ? kmem_cache_free+0xf2/0x4f0
+[  821.443040]  ? __pfx_vfs_write+0x10/0x10
+[  821.443040]  ? do_raw_spin_unlock+0x54/0x250
+[  821.443040]  ? _raw_spin_unlock+0x1e/0x40
+[  821.443040]  ? do_fcntl+0x5ac/0x1270
+[  821.443040]  ? __call_rcu_common.constprop.0+0x5c5/0xba0
+[  821.443040]  ? __pfx_do_fcntl+0x10/0x10
+[  821.443040]  ? __pfx___file_has_perm+0x10/0x10
+[  821.443040]  ksys_write+0x17d/0x200
+[  821.443040]  ? __pfx_ksys_write+0x10/0x10
+[  821.443040]  ? __x64_sys_fcntl+0x108/0x1c0
+[  821.443040]  ? do_syscall_64+0x87/0x6a0
+[  821.443040]  do_syscall_64+0xf3/0x6a0
+[  821.443040]  ? exc_page_fault+0xa2/0xc0
+[  821.443040]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  821.443040] RIP: 0033:0x7f92f719a574
+[  821.443040] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  821.443040] RSP: 002b:00007ffc856601d8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  821.443040] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f92f719a574
+[  821.443040] RDX: 00000000000003e8 RSI: 00007ffc856601e0 RDI: 0000000000000003
+[  821.443040] RBP: 0000000000000003 R08: 00007f92f7281b20 R09: 0000000000000000
+[  821.443040] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffc856601e0
+[  821.443040] R13: 0000000000008001 R14: 000055e44e927b58 R15: 00007f92f72d6000
+[  821.443040]  </TASK>
+[  821.841048] sbpipe-test: END run-20261223-115300/T10
+[  821.921827] sbpipe-test: BEGIN run-20261223-115300/T11
+[  822.589765] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  822.589765] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3146, name: sbtest
+[  822.589765] preempt_count: 1, expected: 0
+[  822.589765] RCU nest depth: 0, expected: 0
+[  822.617313] INFO: lockdep is turned off.
+[  822.617943] CPU: 2 UID: 0 PID: 3146 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  822.617943] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  822.617943] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  822.617943] Call Trace:
+[  822.617943]  <TASK>
+[  822.617943]  dump_stack_lvl+0x5d/0x80
+[  822.617943]  __might_resched.cold+0x1a7/0x21f
+[  822.617943]  ? __pfx___might_resched+0x10/0x10
+[  822.617943]  ? lock_acquire+0x2c0/0x300
+[  822.617943]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  822.617943]  __might_fault+0x61/0x140
+[  822.617943]  _copy_to_user+0x22/0x70
+[  822.617943]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  822.617943]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  822.617943]  ? __pfx_anon_pipe_write+0x10/0x10
+[  822.617943]  ? selinux_file_permission+0x3bf/0x530
+[  822.617943]  ? selinux_file_permission+0x3bf/0x530
+[  822.617943]  vfs_read+0x16c/0xb10
+[  822.617943]  ? __pfx_vfs_read+0x10/0x10
+[  822.617943]  ? lock_acquire+0x2c0/0x300
+[  822.617943]  ? lock_release+0x24f/0x300
+[  822.617943]  ? __fget_files+0x1af/0x2f0
+[  822.617943]  ksys_read+0x17d/0x200
+[  822.617943]  ? __pfx_ksys_read+0x10/0x10
+[  822.617943]  ? do_raw_spin_unlock+0x54/0x250
+[  822.617943]  ? do_syscall_64+0x87/0x6a0
+[  822.617943]  do_syscall_64+0xf3/0x6a0
+[  822.617943]  ? exc_page_fault+0xa2/0xc0
+[  822.617943]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  822.617943] RIP: 0033:0x7f6681b68a9a
+[  822.617943] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  822.617943] RSP: 002b:00007ffdb68ce710 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  822.617943] RAX: ffffffffffffffda RBX: 000055d2a6fb02a0 RCX: 00007f6681b68a9a
+[  822.617943] RDX: 000000000000000e RSI: 00007ffdb68ce7a0 RDI: 0000000000000003
+[  822.617943] RBP: 00007ffdb68ce730 R08: 0000000000000000 R09: 0000000000000007
+[  822.617943] R10: 000055d2a6fb3400 R11: 0000000000000246 R12: 000055d2a6fb12b0
+[  822.617943] R13: 000055d29f4c9032 R14: 00007ffdb68ce7e0 R15: 0000000000000004
+[  822.617943]  </TASK>
+[  822.836443] sbpipe-test: END run-20261223-115300/T11
+[  822.972702] sbpipe-test: BEGIN run-20261223-115300/T12
+[  823.044608] sbpipe-test: END run-20261223-115300/T12
+[  823.141333] sbpipe-test: BEGIN run-20261223-115300/T13
+[  824.164063] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  824.164063] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3174, name: sbtest
+[  824.177297] preempt_count: 1, expected: 0
+[  824.178177] RCU nest depth: 0, expected: 0
+[  824.178177] INFO: lockdep is turned off.
+[  824.178177] CPU: 1 UID: 0 PID: 3174 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  824.178177] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  824.178177] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  824.178177] Call Trace:
+[  824.178177]  <TASK>
+[  824.178177]  dump_stack_lvl+0x5d/0x80
+[  824.178177]  __might_resched.cold+0x1a7/0x21f
+[  824.178177]  ? __pfx___might_resched+0x10/0x10
+[  824.178177]  ? do_raw_spin_lock+0x123/0x260
+[  824.178177]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  824.178177]  __might_fault+0x61/0x140
+[  824.178177]  _copy_from_user+0x26/0xa0
+[  824.178177]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  824.178177]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  824.178177]  ? selinux_file_permission+0x3bf/0x530
+[  824.178177]  vfs_write+0x1c6/0x1000
+[  824.178177]  ? __pfx_vfs_write+0x10/0x10
+[  824.178177]  ? lock_acquire+0x2c0/0x300
+[  824.178177]  ? lock_release+0x24f/0x300
+[  824.178177]  ? __fget_files+0x1af/0x2f0
+[  824.178177]  ksys_write+0x17d/0x200
+[  824.178177]  ? __pfx_ksys_write+0x10/0x10
+[  824.178177]  ? do_raw_spin_unlock+0x54/0x250
+[  824.178177]  ? do_syscall_64+0x87/0x6a0
+[  824.178177]  do_syscall_64+0xf3/0x6a0
+[  824.178177]  ? exc_page_fault+0xa2/0xc0
+[  824.178177]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  824.178177] RIP: 0033:0x7f778682c5ad
+[  824.178177] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  824.178177] RSP: 002b:00007fffecb9aa50 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  824.178177] RAX: ffffffffffffffda RBX: 00007fffecb9ab08 RCX: 00007f778682c5ad
+[  824.178177] RDX: 0000000000000002 RSI: 000055d2cb1a01db RDI: 0000000000000003
+[  824.178177] RBP: 00007fffecb9aa70 R08: 0000000000000000 R09: 0000000000000007
+[  824.178177] R10: 000055d2f5cc83e0 R11: 0000000000000293 R12: 00007fffecb9aab0
+[  824.178177] R13: 000055d2cb198860 R14: 000055d2cb199f30 R15: 00007fffecb9aba0
+[  824.178177]  </TASK>
+[  825.171880] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  825.171880] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3174, name: sbtest
+[  825.188911] preempt_count: 1, expected: 0
+[  825.189697] RCU nest depth: 0, expected: 0
+[  825.189697] INFO: lockdep is turned off.
+[  825.189697] CPU: 2 UID: 0 PID: 3174 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  825.189697] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  825.189697] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  825.189697] Call Trace:
+[  825.189697]  <TASK>
+[  825.189697]  dump_stack_lvl+0x5d/0x80
+[  825.189697]  __might_resched.cold+0x1a7/0x21f
+[  825.189697]  ? __pfx___might_resched+0x10/0x10
+[  825.189697]  ? lock_acquire+0x2c0/0x300
+[  825.189697]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  825.189697]  ? trace_hardirqs_on+0x19/0x1a0
+[  825.189697]  __might_fault+0x61/0x140
+[  825.189697]  _copy_to_user+0x22/0x70
+[  825.189697]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  825.189697]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  825.189697]  ? __pfx_anon_pipe_write+0x10/0x10
+[  825.189697]  ? selinux_file_permission+0x3bf/0x530
+[  825.189697]  ? selinux_file_permission+0x3bf/0x530
+[  825.189697]  vfs_read+0x16c/0xb10
+[  825.189697]  ? __pfx_vfs_read+0x10/0x10
+[  825.189697]  ? lock_acquire+0x2c0/0x300
+[  825.189697]  ? lock_release+0x24f/0x300
+[  825.189697]  ? __fget_files+0x1af/0x2f0
+[  825.189697]  ksys_read+0x17d/0x200
+[  825.189697]  ? __pfx_ksys_read+0x10/0x10
+[  825.189697]  ? do_raw_spin_unlock+0x54/0x250
+[  825.189697]  ? do_syscall_64+0x87/0x6a0
+[  825.189697]  do_syscall_64+0xf3/0x6a0
+[  825.189697]  ? exc_page_fault+0xa2/0xc0
+[  825.189697]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  825.189697] RIP: 0033:0x7f778682ba9a
+[  825.189697] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  825.189697] RSP: 002b:00007fffecb9aa50 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  825.189697] RAX: ffffffffffffffda RBX: 00007fffecb9ab08 RCX: 00007f778682ba9a
+[  825.189697] RDX: 0000000000000003 RSI: 00007fffecb9aba0 RDI: 0000000000000004
+[  825.189697] RBP: 00007fffecb9aa70 R08: 0000000000000000 R09: 0000000000000007
+[  825.189697] R10: 000055d2f5cc83e0 R11: 0000000000000246 R12: 00007fffecb9aab0
+[  825.189697] R13: 000055d2cb198860 R14: 000055d2cb199f30 R15: 00007fffecb9aba0
+[  825.189697]  </TASK>
+[  825.406166] sbpipe-test: END run-20261223-115300/T13
+[  825.497332] sbpipe-test: BEGIN run-20261223-115300/T14
+[  825.550805] sbpipe-test: END run-20261223-115300/T14
+[  825.618767] sbpipe-test: BEGIN run-20261223-115300/T15
+[  826.317419] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  826.317419] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3218, name: sbtest
+[  826.333778] preempt_count: 1, expected: 0
+[  826.334775] RCU nest depth: 0, expected: 0
+[  826.334775] INFO: lockdep is turned off.
+[  826.334775] CPU: 0 UID: 0 PID: 3218 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  826.334775] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  826.334775] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  826.334775] Call Trace:
+[  826.334775]  <TASK>
+[  826.334775]  dump_stack_lvl+0x5d/0x80
+[  826.334775]  __might_resched.cold+0x1a7/0x21f
+[  826.334775]  ? __pfx___might_resched+0x10/0x10
+[  826.334775]  ? lock_acquire+0x2c0/0x300
+[  826.334775]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  826.334775]  ? trace_hardirqs_on+0x19/0x1a0
+[  826.334775]  __might_fault+0x61/0x140
+[  826.334775]  _copy_to_user+0x22/0x70
+[  826.334775]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  826.334775]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  826.334775]  ? __pfx_anon_pipe_write+0x10/0x10
+[  826.334775]  ? read_hpet+0x20c/0x220
+[  826.334775]  ? trace_hardirqs_on+0x19/0x1a0
+[  826.334775]  ? selinux_file_permission+0x3bf/0x530
+[  826.334775]  ? read_hpet+0x20c/0x220
+[  826.334775]  vfs_read+0x16c/0xb10
+[  826.334775]  ? lock_acquire+0x2c0/0x300
+[  826.334775]  ? lock_release+0x24f/0x300
+[  826.334775]  ? __pfx_vfs_read+0x10/0x10
+[  826.334775]  ? lock_acquire+0x2c0/0x300
+[  826.334775]  ? lock_release+0x24f/0x300
+[  826.334775]  ? lock_release+0x24f/0x300
+[  826.334775]  ? __fget_files+0x1af/0x2f0
+[  826.334775]  ksys_read+0x17d/0x200
+[  826.334775]  ? __pfx_ksys_read+0x10/0x10
+[  826.334775]  ? do_syscall_64+0x87/0x6a0
+[  826.334775]  do_syscall_64+0xf3/0x6a0
+[  826.334775]  ? exc_page_fault+0xa2/0xc0
+[  826.334775]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  826.334775] RIP: 0033:0x7efcfb110a9a
+[  826.334775] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  826.334775] RSP: 002b:00007ffddd7c7ec0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  826.334775] RAX: ffffffffffffffda RBX: 00005615d21f0032 RCX: 00007efcfb110a9a
+[  826.334775] RDX: 0000000000000001 RSI: 00007ffddd7c7f70 RDI: 0000000000000003
+[  826.334775] RBP: 00007ffddd7c7ee0 R08: 0000000000000000 R09: 0000000000000000
+[  826.334775] R10: 00007efcfb20d000 R11: 0000000000000246 R12: 00005615d21f003f
+[  826.334775] R13: 00007ffddd7c7f70 R14: 0000000000000003 R15: 00007ffddd7c7f20
+[  826.334775]  </TASK>
+[  826.541299] sbpipe-test: END run-20261223-115300/T15
+[  826.647598] sbpipe-test: BEGIN run-20261223-115300/T16
+[  827.347872] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  827.348728] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3239, name: sbtest
+[  827.370802] preempt_count: 1, expected: 0
+[  827.371652] RCU nest depth: 0, expected: 0
+[  827.381067] INFO: lockdep is turned off.
+[  827.381941] CPU: 2 UID: 0 PID: 3239 Comm: sbtest Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  827.381941] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  827.381941] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  827.381941] Call Trace:
+[  827.381941]  <TASK>
+[  827.381941]  dump_stack_lvl+0x5d/0x80
+[  827.381941]  __might_resched.cold+0x1a7/0x21f
+[  827.381941]  ? __pfx___might_resched+0x10/0x10
+[  827.381941]  ? do_raw_spin_lock+0x123/0x260
+[  827.381941]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  827.381941]  __might_fault+0x61/0x140
+[  827.381941]  _copy_from_user+0x26/0xa0
+[  827.381941]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  827.381941]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  827.381941]  ? selinux_file_permission+0x3bf/0x530
+[  827.381941]  vfs_write+0x1c6/0x1000
+[  827.381941]  ? __pfx_vfs_write+0x10/0x10
+[  827.381941]  ? lock_acquire+0x2c0/0x300
+[  827.381941]  ? do_raw_spin_lock+0x123/0x260
+[  827.381941]  ? lock_acquire+0x2c0/0x300
+[  827.381941]  ? lock_release+0x24f/0x300
+[  827.381941]  ? __fget_files+0x1af/0x2f0
+[  827.381941]  ksys_write+0x17d/0x200
+[  827.381941]  ? __pfx_ksys_write+0x10/0x10
+[  827.381941]  ? do_syscall_64+0x87/0x6a0
+[  827.381941]  do_syscall_64+0xf3/0x6a0
+[  827.381941]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  827.381941] RIP: 0033:0x7f4e000d45ad
+[  827.381941] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  827.381941] RSP: 002b:00007f4dff7b2e50 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  827.381941] RAX: ffffffffffffffda RBX: 00007ffcdc18f7e0 RCX: 00007f4e000d45ad
+[  827.381941] RDX: 0000000000000003 RSI: 0000562c17ab31d7 RDI: 0000000000000003
+[  827.381941] RBP: 00007f4dff7b2e70 R08: 0000000000000000 R09: 33203a6b63617473
+[  827.381941] R10: 0000000000000000 R11: 0000000000000293 R12: 00007f4dff7b36c0
+[  827.381941] R13: ffffffffffffff88 R14: 000000000000000b R15: 00007ffcdc18f550
+[  827.381941]  </TASK>
+[  827.802343] sbpipe-test: END run-20261223-115300/T16
+[  827.970433] sbpipe-test: BEGIN run-20261223-115300/T17
+[  828.361249] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  828.361448] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3261, name: sbstress
+[  828.361448] preempt_count: 1, expected: 0
+[  828.361448] RCU nest depth: 0, expected: 0
+[  828.361448] INFO: lockdep is turned off.
+[  828.361448] CPU: 0 UID: 0 PID: 3261 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  828.361448] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  828.361448] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  828.361448] Call Trace:
+[  828.361448]  <TASK>
+[  828.361448]  dump_stack_lvl+0x5d/0x80
+[  828.361448]  __might_resched.cold+0x1a7/0x21f
+[  828.361448]  ? __pfx___might_resched+0x10/0x10
+[  828.361448]  ? lock_acquire+0x2c0/0x300
+[  828.361448]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  828.361448]  __might_fault+0x61/0x140
+[  828.361448]  _copy_to_user+0x22/0x70
+[  828.361448]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  828.361448]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  828.361448]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  828.361448]  ? update_curr+0x6f/0x2f0
+[  828.361448]  ? pick_eevdf+0x150/0x440
+[  828.361448]  ? selinux_file_permission+0x3bf/0x530
+[  828.361448]  vfs_read+0x16c/0xb10
+[  828.361448]  ? wakeup_preempt+0x1d6/0x3e0
+[  828.361448]  ? __pfx_vfs_read+0x10/0x10
+[  828.361448]  ? lock_acquire+0x2c0/0x300
+[  828.361448]  ? lock_release+0x24f/0x300
+[  828.361448]  ? lock_release+0x24f/0x300
+[  828.361448]  ? __fget_files+0x1af/0x2f0
+[  828.361448]  ksys_read+0x17d/0x200
+[  828.361448]  ? __pfx_ksys_read+0x10/0x10
+[  828.361448]  ? __flush_smp_call_function_queue+0xb21/0xe00
+[  828.361448]  ? do_syscall_64+0x87/0x6a0
+[  828.361448]  do_syscall_64+0xf3/0x6a0
+[  828.361448]  ? __sysvec_call_function_single+0x270/0x310
+[  828.361448]  ? __irq_exit_rcu+0x3c/0xf0
+[  828.361448]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  828.361448] RIP: 0033:0x7fefc72d2a9a
+[  828.361448] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  828.361448] RSP: 002b:00007fefc21b0da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  828.361448] RAX: ffffffffffffffda RBX: c6ad59e39a7bcf99 RCX: 00007fefc72d2a9a
+[  828.361448] RDX: 0000000000000078 RSI: 00007fefb8000b70 RDI: 0000000000000005
+[  828.361448] RBP: 00007fefc21b0dc0 R08: 0000000000000000 R09: 0000000000009075
+[  828.361448] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefb8002bc0
+[  828.361448] R13: 0000000000000078 R14: 000000000000003c R15: 0000000000000000
+[  828.361448]  </TASK>
+[  829.367459] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  829.368388] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  829.368388] preempt_count: 1, expected: 0
+[  829.368388] RCU nest depth: 0, expected: 0
+[  829.368388] INFO: lockdep is turned off.
+[  829.383255] CPU: 3 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  829.383262] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  829.383264] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  829.383266] Call Trace:
+[  829.383270]  <TASK>
+[  829.383273]  dump_stack_lvl+0x5d/0x80
+[  829.383281]  __might_resched.cold+0x1a7/0x21f
+[  829.383286]  ? __pfx___might_resched+0x10/0x10
+[  829.383290]  ? lock_acquire+0x2c0/0x300
+[  829.383294]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  829.383297]  __might_fault+0x61/0x140
+[  829.383302]  _copy_to_user+0x22/0x70
+[  829.383307]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  829.383312]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  829.383316]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  829.383319]  ? selinux_file_permission+0x3bf/0x530
+[  829.383323]  ? sched_clock_cpu+0x133/0x570
+[  829.383326]  vfs_read+0x16c/0xb10
+[  829.383331]  ? finish_task_switch.isra.0+0x124/0x530
+[  829.383334]  ? __pfx_vfs_read+0x10/0x10
+[  829.383337]  ? lock_acquire+0x2c0/0x300
+[  829.383340]  ? finish_task_switch.isra.0+0x124/0x530
+[  829.383342]  ? finish_task_switch.isra.0+0xea/0x530
+[  829.383345]  ? lock_release+0x24f/0x300
+[  829.383348]  ? __fget_files+0x1af/0x2f0
+[  829.383352]  ksys_read+0x17d/0x200
+[  829.383355]  ? __pfx_ksys_read+0x10/0x10
+[  829.383358]  ? do_syscall_64+0x87/0x6a0
+[  829.383362]  do_syscall_64+0xf3/0x6a0
+[  829.383365]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  829.383369] RIP: 0033:0x7fefc72d2a9a
+[  829.383373] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  829.383376] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  829.383380] RAX: ffffffffffffffda RBX: 50070fe17b664fda RCX: 00007fefc72d2a9a
+[  829.383383] RDX: 00000000000000b4 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  829.383385] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 000000000000eadd
+[  829.383386] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  829.383388] R13: 00000000000000b4 R14: 000000000000003c R15: 0000000000000000
+[  829.383392]  </TASK>
+[  830.375671] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  830.375671] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  830.375671] preempt_count: 1, expected: 0
+[  830.395047] RCU nest depth: 0, expected: 0
+[  830.395987] INFO: lockdep is turned off.
+[  830.395987] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  830.395987] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  830.395987] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  830.395987] Call Trace:
+[  830.395987]  <TASK>
+[  830.395987]  dump_stack_lvl+0x5d/0x80
+[  830.395987]  __might_resched.cold+0x1a7/0x21f
+[  830.395987]  ? __pfx___might_resched+0x10/0x10
+[  830.395987]  ? lock_acquire+0x2c0/0x300
+[  830.395987]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  830.395987]  ? trace_hardirqs_on+0x19/0x1a0
+[  830.395987]  __might_fault+0x61/0x140
+[  830.395987]  _copy_to_user+0x22/0x70
+[  830.395987]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  830.395987]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  830.395987]  ? irqentry_exit+0x118/0x660
+[  830.395987]  ? selinux_file_permission+0x3bf/0x530
+[  830.395987]  vfs_read+0x16c/0xb10
+[  830.395987]  ? __pfx_vfs_read+0x10/0x10
+[  830.395987]  ? lock_acquire+0x2c0/0x300
+[  830.395987]  ? __fget_files+0x1a5/0x2f0
+[  830.395987]  ? __rcu_read_unlock+0x84/0x750
+[  830.395987]  ? lock_release+0x24f/0x300
+[  830.395987]  ? __fget_files+0x1af/0x2f0
+[  830.395987]  ksys_read+0x17d/0x200
+[  830.395987]  ? __pfx_ksys_read+0x10/0x10
+[  830.395987]  ? do_syscall_64+0x87/0x6a0
+[  830.395987]  do_syscall_64+0xf3/0x6a0
+[  830.395987]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  830.395987] RIP: 0033:0x7fefc72d2a9a
+[  830.395987] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  830.395987] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  830.395987] RAX: ffffffffffffffda RBX: d88667922692d7be RCX: 00007fefc72d2a9a
+[  830.395987] RDX: 00000000000001a4 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  830.395987] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 0000000000021179
+[  830.395987] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  830.395987] R13: 00000000000001a4 R14: 000000000000003c R15: 0000000000000000
+[  830.395987]  </TASK>
+[  831.379099] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  831.380017] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  831.380017] preempt_count: 1, expected: 0
+[  831.380017] RCU nest depth: 0, expected: 0
+[  831.380017] INFO: lockdep is turned off.
+[  831.380017] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  831.380017] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  831.380017] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  831.380017] Call Trace:
+[  831.380017]  <TASK>
+[  831.380017]  dump_stack_lvl+0x5d/0x80
+[  831.380017]  __might_resched.cold+0x1a7/0x21f
+[  831.380017]  ? __pfx___might_resched+0x10/0x10
+[  831.380017]  ? lock_acquire+0x2c0/0x300
+[  831.380017]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  831.380017]  __might_fault+0x61/0x140
+[  831.380017]  _copy_to_user+0x22/0x70
+[  831.380017]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  831.380017]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  831.380017]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  831.380017]  ? selinux_file_permission+0x3bf/0x530
+[  831.380017]  vfs_read+0x16c/0xb10
+[  831.380017]  ? __pfx_vfs_read+0x10/0x10
+[  831.380017]  ? lock_acquire+0x2c0/0x300
+[  831.380017]  ? mas_walk+0x53/0x710
+[  831.380017]  ? lock_release+0x24f/0x300
+[  831.380017]  ? __fget_files+0x1af/0x2f0
+[  831.380017]  ksys_read+0x17d/0x200
+[  831.380017]  ? __pfx_ksys_read+0x10/0x10
+[  831.380017]  ? do_syscall_64+0x87/0x6a0
+[  831.380017]  do_syscall_64+0xf3/0x6a0
+[  831.380017]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  831.380017] RIP: 0033:0x7fefc72d2a9a
+[  831.380017] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  831.380017] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  831.380017] RAX: ffffffffffffffda RBX: 638df2ea5e564783 RCX: 00007fefc72d2a9a
+[  831.380017] RDX: 00000000000000f0 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  831.380017] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 000000000001de61
+[  831.380017] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  831.380017] R13: 00000000000000f0 R14: 0000000000000078 R15: 0000000000000000
+[  831.380017]  </TASK>
+[  832.387060] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  832.387986] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  832.387986] preempt_count: 1, expected: 0
+[  832.387986] RCU nest depth: 0, expected: 0
+[  832.387986] INFO: lockdep is turned off.
+[  832.387986] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  832.387986] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  832.387986] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  832.387986] Call Trace:
+[  832.387986]  <TASK>
+[  832.387986]  dump_stack_lvl+0x5d/0x80
+[  832.387986]  __might_resched.cold+0x1a7/0x21f
+[  832.387986]  ? __pfx___might_resched+0x10/0x10
+[  832.387986]  ? lock_acquire+0x2c0/0x300
+[  832.387986]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  832.387986]  __might_fault+0x61/0x140
+[  832.387986]  _copy_to_user+0x22/0x70
+[  832.387986]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  832.387986]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  832.387986]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  832.387986]  ? selinux_file_permission+0x3bf/0x530
+[  832.387986]  vfs_read+0x16c/0xb10
+[  832.387986]  ? __pfx_vfs_read+0x10/0x10
+[  832.387986]  ? lock_acquire+0x2c0/0x300
+[  832.387986]  ? __pfx___schedule+0x10/0x10
+[  832.387986]  ? lock_release+0x24f/0x300
+[  832.387986]  ? __fget_files+0x1af/0x2f0
+[  832.387986]  ksys_read+0x17d/0x200
+[  832.387986]  ? __pfx_ksys_read+0x10/0x10
+[  832.387986]  ? trace_hardirqs_on+0x53/0x1a0
+[  832.387986]  ? do_syscall_64+0x87/0x6a0
+[  832.387986]  do_syscall_64+0xf3/0x6a0
+[  832.387986]  ? __irq_exit_rcu+0x3c/0xf0
+[  832.387986]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  832.387986] RIP: 0033:0x7fefc72d2a9a
+[  832.387986] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  832.387986] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  832.387986] RAX: ffffffffffffffda RBX: 890a502a51b67af1 RCX: 00007fefc72d2a9a
+[  832.387986] RDX: 0000000000000078 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  832.387986] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 000000000003a094
+[  832.387986] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  832.387986] R13: 0000000000000078 R14: 0000000000000168 R15: 0000000000000000
+[  832.387986]  </TASK>
+[  833.394068] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  833.394944] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3264, name: sbstress
+[  833.394944] preempt_count: 1, expected: 0
+[  833.394944] RCU nest depth: 0, expected: 0
+[  833.410856] INFO: lockdep is turned off.
+[  833.411770] CPU: 0 UID: 0 PID: 3264 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  833.411770] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  833.411770] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  833.411770] Call Trace:
+[  833.411770]  <TASK>
+[  833.411770]  dump_stack_lvl+0x5d/0x80
+[  833.411770]  __might_resched.cold+0x1a7/0x21f
+[  833.411770]  ? preempt_schedule+0x49/0x80
+[  833.411770]  ? __pfx___might_resched+0x10/0x10
+[  833.411770]  ? do_raw_spin_lock+0x123/0x260
+[  833.411770]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  833.411770]  __might_fault+0x61/0x140
+[  833.411770]  _copy_from_user+0x26/0xa0
+[  833.411770]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  833.411770]  ? preempt_schedule_irq+0x77/0x90
+[  833.411770]  ? __pfx___fsnotify_parent+0x10/0x10
+[  833.411770]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  833.411770]  ? selinux_file_permission+0x3bf/0x530
+[  833.411770]  vfs_write+0x1c6/0x1000
+[  833.411770]  ? __pfx_vfs_write+0x10/0x10
+[  833.411770]  ? lock_acquire+0x2c0/0x300
+[  833.411770]  ? finish_task_switch.isra.0+0x124/0x530
+[  833.411770]  ? finish_task_switch.isra.0+0xea/0x530
+[  833.411770]  ? lock_release+0x24f/0x300
+[  833.411770]  ? __fget_files+0x1af/0x2f0
+[  833.411770]  ksys_write+0x17d/0x200
+[  833.411770]  ? __pfx_ksys_write+0x10/0x10
+[  833.411770]  ? do_syscall_64+0x87/0x6a0
+[  833.411770]  do_syscall_64+0xf3/0x6a0
+[  833.411770]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  833.411770] RIP: 0033:0x7fefc72d35ad
+[  833.411770] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  833.411770] RSP: 002b:00007fefc09addd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  833.411770] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  833.411770] RDX: 000000000000003c RSI: 00007fefc09ade30 RDI: 0000000000000008
+[  833.411770] RBP: 00007fefc09addf0 R08: 0000000000000000 R09: 0000000000000002
+[  833.411770] R10: 0000000000000000 R11: 0000000000000293 R12: 0000000097b54af1
+[  833.411770] R13: 00007fefc09ade30 R14: 0000000002468ace R15: 000000000003a88d
+[  833.411770]  </TASK>
+[  834.402551] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  834.403461] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3260, name: sbstress
+[  834.403461] preempt_count: 1, expected: 0
+[  834.418989] RCU nest depth: 0, expected: 0
+[  834.419862] INFO: lockdep is turned off.
+[  834.419862] CPU: 2 UID: 0 PID: 3260 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  834.419862] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  834.419862] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  834.419862] Call Trace:
+[  834.419862]  <TASK>
+[  834.419862]  dump_stack_lvl+0x5d/0x80
+[  834.419862]  __might_resched.cold+0x1a7/0x21f
+[  834.419862]  ? __pfx___might_resched+0x10/0x10
+[  834.419862]  ? lock_acquire+0x2c0/0x300
+[  834.419862]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  834.419862]  __might_fault+0x61/0x140
+[  834.419862]  _copy_to_user+0x22/0x70
+[  834.419862]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  834.419862]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  834.419862]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  834.419862]  ? selinux_file_permission+0x3bf/0x530
+[  834.419862]  vfs_read+0x16c/0xb10
+[  834.419862]  ? __pfx_vfs_read+0x10/0x10
+[  834.419862]  ? lock_acquire+0x2c0/0x300
+[  834.419862]  ? mas_walk+0x53/0x710
+[  834.419862]  ? lock_release+0x24f/0x300
+[  834.419862]  ? __fget_files+0x1af/0x2f0
+[  834.419862]  ksys_read+0x17d/0x200
+[  834.419862]  ? __pfx_ksys_read+0x10/0x10
+[  834.419862]  ? do_syscall_64+0x87/0x6a0
+[  834.419862]  do_syscall_64+0xf3/0x6a0
+[  834.419862]  ? exc_page_fault+0xa2/0xc0
+[  834.419862]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  834.419862] RIP: 0033:0x7fefc72d2a9a
+[  834.419862] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  834.419862] RSP: 002b:00007fefc29b1da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  834.419862] RAX: ffffffffffffffda RBX: 2364772ef0edd7bb RCX: 00007fefc72d2a9a
+[  834.419862] RDX: 00000000000000f0 RSI: 00007fefb4000b70 RDI: 0000000000000004
+[  834.419862] RBP: 00007fefc29b1dc0 R08: 0000000000000000 R09: 0000000000040a25
+[  834.419862] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefb4002bc0
+[  834.419862] R13: 00000000000000f0 R14: 000000000000003c R15: 0000000000000000
+[  834.419862]  </TASK>
+[  835.410112] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  835.411027] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3264, name: sbstress
+[  835.411099] preempt_count: 1, expected: 0
+[  835.411099] RCU nest depth: 0, expected: 0
+[  835.411099] INFO: lockdep is turned off.
+[  835.411099] CPU: 0 UID: 0 PID: 3264 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  835.411099] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  835.411099] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  835.411099] Call Trace:
+[  835.411099]  <TASK>
+[  835.411099]  dump_stack_lvl+0x5d/0x80
+[  835.411099]  __might_resched.cold+0x1a7/0x21f
+[  835.411099]  ? __pfx___might_resched+0x10/0x10
+[  835.411099]  ? do_raw_spin_lock+0x123/0x260
+[  835.411099]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  835.411099]  __might_fault+0x61/0x140
+[  835.411099]  _copy_from_user+0x26/0xa0
+[  835.411099]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  835.411099]  ? __pfx___fsnotify_parent+0x10/0x10
+[  835.411099]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  835.411099]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  835.411099]  ? update_curr+0x6f/0x2f0
+[  835.411099]  ? selinux_file_permission+0x3bf/0x530
+[  835.411099]  vfs_write+0x1c6/0x1000
+[  835.411099]  ? finish_task_switch.isra.0+0x124/0x530
+[  835.411099]  ? __pfx_vfs_write+0x10/0x10
+[  835.411099]  ? lock_acquire+0x2c0/0x300
+[  835.411099]  ? finish_task_switch.isra.0+0x124/0x530
+[  835.411099]  ? finish_task_switch.isra.0+0xea/0x530
+[  835.411099]  ? lock_release+0x24f/0x300
+[  835.411099]  ? __fget_files+0x1af/0x2f0
+[  835.411099]  ksys_write+0x17d/0x200
+[  835.411099]  ? __pfx_ksys_write+0x10/0x10
+[  835.411099]  ? do_syscall_64+0x87/0x6a0
+[  835.411099]  do_syscall_64+0xf3/0x6a0
+[  835.411099]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  835.411099] RIP: 0033:0x7fefc72d35ad
+[  835.411099] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  835.411099] RSP: 002b:00007fefc09addd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  835.411099] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  835.411099] RDX: 000000000000003c RSI: 00007fefc09ade30 RDI: 0000000000000008
+[  835.411099] RBP: 00007fefc09addf0 R08: 0000000000000000 R09: 0000000000000002
+[  835.411099] R10: 0000000000000000 R11: 0000000000000293 R12: 0000000071b9515b
+[  835.411099] R13: 00007fefc09ade30 R14: 0000000002468ace R15: 0000000000052617
+[  835.411099]  </TASK>
+[  836.420386] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  836.421208] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3264, name: sbstress
+[  836.421208] preempt_count: 1, expected: 0
+[  836.421208] RCU nest depth: 0, expected: 0
+[  836.421208] INFO: lockdep is turned off.
+[  836.435922] CPU: 2 UID: 0 PID: 3264 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  836.435932] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  836.435934] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  836.435937] Call Trace:
+[  836.435942]  <TASK>
+[  836.435946]  dump_stack_lvl+0x5d/0x80
+[  836.435955]  __might_resched.cold+0x1a7/0x21f
+[  836.435961]  ? preempt_schedule+0x49/0x80
+[  836.435967]  ? __pfx___might_resched+0x10/0x10
+[  836.435973]  ? do_raw_spin_lock+0x123/0x260
+[  836.435978]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  836.435982]  __might_fault+0x61/0x140
+[  836.435987]  _copy_from_user+0x26/0xa0
+[  836.435995]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  836.436002]  ? __pfx___fsnotify_parent+0x10/0x10
+[  836.436008]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  836.436012]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  836.436017]  ? selinux_file_permission+0x3bf/0x530
+[  836.436023]  vfs_write+0x1c6/0x1000
+[  836.436028]  ? __pfx_vfs_write+0x10/0x10
+[  836.436033]  ? lock_acquire+0x2c0/0x300
+[  836.436039]  ? lock_release+0x24f/0x300
+[  836.436044]  ? __fget_files+0x1af/0x2f0
+[  836.436050]  ksys_write+0x17d/0x200
+[  836.436053]  ? __pfx_ksys_write+0x10/0x10
+[  836.436057]  ? fput+0x24/0x80
+[  836.436131]  ? do_syscall_64+0x87/0x6a0
+[  836.436137]  do_syscall_64+0xf3/0x6a0
+[  836.436142]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  836.436147] RIP: 0033:0x7fefc72d35ad
+[  836.436152] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  836.436156] RSP: 002b:00007fefc09addd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  836.436162] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  836.436165] RDX: 000000000000003c RSI: 00007fefc09ade30 RDI: 0000000000000008
+[  836.436168] RBP: 00007fefc09addf0 R08: 0000000000000000 R09: 0000000000000002
+[  836.436170] R10: 0000000000000000 R11: 0000000000000293 R12: 0000000018382f52
+[  836.436172] R13: 00007fefc09ade30 R14: 0000000002468ace R15: 000000000006ba3e
+[  836.436177]  </TASK>
+[  837.425892] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  837.426782] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3261, name: sbstress
+[  837.426782] preempt_count: 1, expected: 0
+[  837.426782] RCU nest depth: 0, expected: 0
+[  837.426782] INFO: lockdep is turned off.
+[  837.426782] CPU: 2 UID: 0 PID: 3261 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  837.426782] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  837.426782] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  837.426782] Call Trace:
+[  837.426782]  <TASK>
+[  837.426782]  dump_stack_lvl+0x5d/0x80
+[  837.426782]  __might_resched.cold+0x1a7/0x21f
+[  837.426782]  ? __pfx___might_resched+0x10/0x10
+[  837.426782]  ? lock_acquire+0x2c0/0x300
+[  837.426782]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  837.426782]  __might_fault+0x61/0x140
+[  837.426782]  _copy_to_user+0x22/0x70
+[  837.426782]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  837.426782]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  837.426782]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  837.426782]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  837.426782]  ? irqentry_exit+0x118/0x660
+[  837.426782]  ? selinux_file_permission+0x3bf/0x530
+[  837.426782]  ? _raw_spin_unlock_irqrestore+0x3f/0x50
+[  837.426782]  vfs_read+0x16c/0xb10
+[  837.426782]  ? __pfx_vfs_read+0x10/0x10
+[  837.426782]  ? lock_acquire+0x2c0/0x300
+[  837.426782]  ? __rcu_read_unlock+0x24a/0x750
+[  837.426782]  ? lock_release+0x24f/0x300
+[  837.426782]  ? __fget_files+0x1af/0x2f0
+[  837.426782]  ksys_read+0x17d/0x200
+[  837.426782]  ? __pfx_ksys_read+0x10/0x10
+[  837.426782]  ? do_syscall_64+0x87/0x6a0
+[  837.426782]  do_syscall_64+0xf3/0x6a0
+[  837.426782]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  837.426782] RIP: 0033:0x7fefc72d2a9a
+[  837.426782] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  837.426782] RSP: 002b:00007fefc21b0da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  837.426782] RAX: ffffffffffffffda RBX: 8ababb79edc1a25d RCX: 00007fefc72d2a9a
+[  837.426782] RDX: 0000000000000168 RSI: 00007fefb8000b70 RDI: 0000000000000005
+[  837.426782] RBP: 00007fefc21b0dc0 R08: 0000000000000000 R09: 000000000006e754
+[  837.426782] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefb8002bc0
+[  837.426782] R13: 0000000000000168 R14: 0000000000000078 R15: 0000000000000000
+[  837.426782]  </TASK>
+[  838.432738] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  838.433602] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3263, name: sbstress
+[  838.433602] preempt_count: 1, expected: 0
+[  838.433602] RCU nest depth: 0, expected: 0
+[  838.433602] INFO: lockdep is turned off.
+[  838.433602] CPU: 0 UID: 0 PID: 3263 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  838.433602] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  838.433602] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  838.433602] Call Trace:
+[  838.433602]  <TASK>
+[  838.433602]  dump_stack_lvl+0x5d/0x80
+[  838.433602]  __might_resched.cold+0x1a7/0x21f
+[  838.433602]  ? __pfx___might_resched+0x10/0x10
+[  838.433602]  __might_fault+0x61/0x140
+[  838.433602]  _copy_from_user+0x26/0xa0
+[  838.433602]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  838.433602]  ? __pfx___fsnotify_parent+0x10/0x10
+[  838.433602]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  838.433602]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  838.433602]  ? selinux_file_permission+0x3bf/0x530
+[  838.433602]  vfs_write+0x1c6/0x1000
+[  838.433602]  ? finish_task_switch.isra.0+0x124/0x530
+[  838.433602]  ? __pfx_vfs_write+0x10/0x10
+[  838.433602]  ? lock_acquire+0x2c0/0x300
+[  838.433602]  ? finish_task_switch.isra.0+0x124/0x530
+[  838.433602]  ? finish_task_switch.isra.0+0xea/0x530
+[  838.433602]  ? lock_release+0x24f/0x300
+[  838.433602]  ? __fget_files+0x1af/0x2f0
+[  838.433602]  ksys_write+0x17d/0x200
+[  838.433602]  ? __pfx_ksys_write+0x10/0x10
+[  838.433602]  ? do_syscall_64+0x87/0x6a0
+[  838.433602]  do_syscall_64+0xf3/0x6a0
+[  838.433602]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  838.433602] RIP: 0033:0x7fefc72d35ad
+[  838.433602] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  838.433602] RSP: 002b:00007fefc11aedd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  838.433602] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  838.433602] RDX: 000000000000003c RSI: 00007fefc11aee30 RDI: 0000000000000007
+[  838.433602] RBP: 00007fefc11aedf0 R08: 0000000000000000 R09: 0000000000000001
+[  838.433602] R10: 0000000000000000 R11: 0000000000000293 R12: 00000000e883bbe2
+[  838.433602] R13: 00007fefc11aee30 R14: 0000000001234567 R15: 000000000007cc35
+[  838.433602]  </TASK>
+[  839.440180] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  839.441095] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  839.441095] preempt_count: 1, expected: 0
+[  839.441095] RCU nest depth: 0, expected: 0
+[  839.441095] INFO: lockdep is turned off.
+[  839.441095] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  839.441095] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  839.441095] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  839.441095] Call Trace:
+[  839.441095]  <TASK>
+[  839.441095]  dump_stack_lvl+0x5d/0x80
+[  839.441095]  __might_resched.cold+0x1a7/0x21f
+[  839.441095]  ? __pfx___might_resched+0x10/0x10
+[  839.441095]  ? lock_acquire+0x2c0/0x300
+[  839.441095]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  839.441095]  __might_fault+0x61/0x140
+[  839.441095]  _copy_to_user+0x22/0x70
+[  839.441095]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  839.441095]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  839.441095]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  839.441095]  ? selinux_file_permission+0x3bf/0x530
+[  839.441095]  vfs_read+0x16c/0xb10
+[  839.441095]  ? __pfx_vfs_read+0x10/0x10
+[  839.441095]  ? lock_acquire+0x2c0/0x300
+[  839.441095]  ? mas_walk+0x53/0x710
+[  839.441095]  ? lock_release+0x24f/0x300
+[  839.441095]  ? __fget_files+0x1af/0x2f0
+[  839.441095]  ksys_read+0x17d/0x200
+[  839.441095]  ? __pfx_ksys_read+0x10/0x10
+[  839.441095]  ? do_syscall_64+0x87/0x6a0
+[  839.441095]  do_syscall_64+0xf3/0x6a0
+[  839.441095]  ? exc_page_fault+0xa2/0xc0
+[  839.441095]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  839.441095] RIP: 0033:0x7fefc72d2a9a
+[  839.441095] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  839.441095] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  839.441095] RAX: ffffffffffffffda RBX: 1c11b427a9b2b8c9 RCX: 00007fefc72d2a9a
+[  839.441095] RDX: 0000000000000078 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  839.441095] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 00000000000a7dec
+[  839.441095] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  839.441095] R13: 0000000000000078 R14: 0000000000000078 R15: 0000000000000000
+[  839.441095]  </TASK>
+[  840.447328] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  840.451756] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  840.452674] preempt_count: 1, expected: 0
+[  840.452674] RCU nest depth: 0, expected: 0
+[  840.452674] INFO: lockdep is turned off.
+[  840.452674] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  840.452674] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  840.452674] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  840.452674] Call Trace:
+[  840.452674]  <TASK>
+[  840.452674]  dump_stack_lvl+0x5d/0x80
+[  840.452674]  __might_resched.cold+0x1a7/0x21f
+[  840.452674]  ? __pfx___might_resched+0x10/0x10
+[  840.452674]  ? lock_acquire+0x2c0/0x300
+[  840.452674]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  840.452674]  __might_fault+0x61/0x140
+[  840.452674]  _copy_to_user+0x22/0x70
+[  840.452674]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  840.452674]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  840.452674]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  840.452674]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  840.452674]  ? selinux_file_permission+0x3bf/0x530
+[  840.452674]  ? _raw_spin_unlock_irqrestore+0x3f/0x50
+[  840.452674]  vfs_read+0x16c/0xb10
+[  840.452674]  ? __pfx_vfs_read+0x10/0x10
+[  840.452674]  ? lock_acquire+0x2c0/0x300
+[  840.452674]  ? __rcu_read_unlock+0x24a/0x750
+[  840.452674]  ? lock_release+0x24f/0x300
+[  840.452674]  ? __fget_files+0x1af/0x2f0
+[  840.452674]  ksys_read+0x17d/0x200
+[  840.452674]  ? __pfx_ksys_read+0x10/0x10
+[  840.452674]  ? do_syscall_64+0x87/0x6a0
+[  840.452674]  do_syscall_64+0xf3/0x6a0
+[  840.452674]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  840.452674] RIP: 0033:0x7fefc72d2a9a
+[  840.452674] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  840.452674] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  840.452674] RAX: ffffffffffffffda RBX: 04c5af126e2fd958 RCX: 00007fefc72d2a9a
+[  840.452674] RDX: 000000000000003c RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  840.452674] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 00000000000ae094
+[  840.452674] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  840.452674] R13: 000000000000003c R14: 000000000000003c R15: 0000000000000000
+[  840.452674]  </TASK>
+[  841.454637] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  841.455549] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3264, name: sbstress
+[  841.455549] preempt_count: 1, expected: 0
+[  841.455549] RCU nest depth: 0, expected: 0
+[  841.455549] INFO: lockdep is turned off.
+[  841.455549] CPU: 3 UID: 0 PID: 3264 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  841.455549] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  841.455549] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  841.455549] Call Trace:
+[  841.455549]  <TASK>
+[  841.455549]  dump_stack_lvl+0x5d/0x80
+[  841.455549]  __might_resched.cold+0x1a7/0x21f
+[  841.455549]  ? preempt_schedule+0x49/0x80
+[  841.455549]  ? __pfx___might_resched+0x10/0x10
+[  841.455549]  ? do_raw_spin_lock+0x123/0x260
+[  841.455549]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  841.455549]  __might_fault+0x61/0x140
+[  841.455549]  _copy_from_user+0x26/0xa0
+[  841.455549]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  841.455549]  ? preempt_schedule_irq+0x77/0x90
+[  841.455549]  ? __pfx___fsnotify_parent+0x10/0x10
+[  841.455549]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  841.455549]  ? selinux_file_permission+0x3bf/0x530
+[  841.455549]  vfs_write+0x1c6/0x1000
+[  841.455549]  ? finish_task_switch.isra.0+0x124/0x530
+[  841.455549]  ? __pfx_vfs_write+0x10/0x10
+[  841.455549]  ? lock_acquire+0x2c0/0x300
+[  841.455549]  ? finish_task_switch.isra.0+0x124/0x530
+[  841.455549]  ? finish_task_switch.isra.0+0xea/0x530
+[  841.455549]  ? lock_release+0x24f/0x300
+[  841.455549]  ? __fget_files+0x1af/0x2f0
+[  841.455549]  ksys_write+0x17d/0x200
+[  841.455549]  ? __pfx_ksys_write+0x10/0x10
+[  841.455549]  ? do_syscall_64+0x87/0x6a0
+[  841.455549]  do_syscall_64+0xf3/0x6a0
+[  841.455549]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  841.455549] RIP: 0033:0x7fefc72d35ad
+[  841.455549] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  841.455549] RSP: 002b:00007fefc09addd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  841.455549] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  841.455549] RDX: 000000000000003c RSI: 00007fefc09ade30 RDI: 0000000000000008
+[  841.455549] RBP: 00007fefc09addf0 R08: 0000000000000000 R09: 0000000000000002
+[  841.455549] R10: 0000000000000000 R11: 0000000000000293 R12: 00000000c2ca233c
+[  841.455549] R13: 00007fefc09ade30 R14: 0000000002468ace R15: 00000000000add48
+[  841.455549]  </TASK>
+[  842.460270] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  842.461169] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3263, name: sbstress
+[  842.461169] preempt_count: 1, expected: 0
+[  842.461169] RCU nest depth: 0, expected: 0
+[  842.461169] INFO: lockdep is turned off.
+[  842.461169] CPU: 2 UID: 0 PID: 3263 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  842.461169] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  842.461169] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  842.461169] Call Trace:
+[  842.461169]  <TASK>
+[  842.461169]  dump_stack_lvl+0x5d/0x80
+[  842.461169]  __might_resched.cold+0x1a7/0x21f
+[  842.461169]  ? preempt_schedule+0x49/0x80
+[  842.461169]  ? __pfx___might_resched+0x10/0x10
+[  842.461169]  ? do_raw_spin_lock+0x123/0x260
+[  842.461169]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  842.461169]  __might_fault+0x61/0x140
+[  842.461169]  _copy_from_user+0x26/0xa0
+[  842.461169]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  842.461169]  ? __pfx___fsnotify_parent+0x10/0x10
+[  842.461169]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  842.461169]  ? _raw_spin_unlock+0x1e/0x40
+[  842.461169]  ? finish_task_switch.isra.0+0x124/0x530
+[  842.461169]  ? finish_task_switch.isra.0+0xea/0x530
+[  842.461169]  ? selinux_file_permission+0x3bf/0x530
+[  842.461169]  vfs_write+0x1c6/0x1000
+[  842.461169]  ? __pfx_vfs_write+0x10/0x10
+[  842.461169]  ? lock_acquire+0x2c0/0x300
+[  842.461169]  ? __pfx___schedule+0x10/0x10
+[  842.461169]  ? lock_release+0x24f/0x300
+[  842.461169]  ? __fget_files+0x1af/0x2f0
+[  842.461169]  ksys_write+0x17d/0x200
+[  842.461169]  ? __pfx_ksys_write+0x10/0x10
+[  842.461169]  ? trace_hardirqs_on+0x53/0x1a0
+[  842.461169]  ? do_syscall_64+0x87/0x6a0
+[  842.461169]  do_syscall_64+0xf3/0x6a0
+[  842.461169]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  842.461169] RIP: 0033:0x7fefc72d35ad
+[  842.461169] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  842.461169] RSP: 002b:00007fefc11aedd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  842.461169] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  842.461169] RDX: 000000000000003c RSI: 00007fefc11aee30 RDI: 0000000000000007
+[  842.461169] RBP: 00007fefc11aedf0 R08: 0000000000000000 R09: 0000000000000001
+[  842.461169] R10: 0000000000000000 R11: 0000000000000293 R12: 00000000e80bbd22
+[  842.461169] R13: 00007fefc11aee30 R14: 0000000001234567 R15: 00000000000af175
+[  842.461169]  </TASK>
+[  843.470609] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  843.471518] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3261, name: sbstress
+[  843.471518] preempt_count: 1, expected: 0
+[  843.471518] RCU nest depth: 0, expected: 0
+[  843.471518] INFO: lockdep is turned off.
+[  843.471518] CPU: 3 UID: 0 PID: 3261 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  843.471518] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  843.471518] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  843.471518] Call Trace:
+[  843.471518]  <TASK>
+[  843.471518]  dump_stack_lvl+0x5d/0x80
+[  843.471518]  __might_resched.cold+0x1a7/0x21f
+[  843.471518]  ? __pfx___might_resched+0x10/0x10
+[  843.471518]  ? lock_acquire+0x2c0/0x300
+[  843.471518]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  843.471518]  __might_fault+0x61/0x140
+[  843.471518]  _copy_to_user+0x22/0x70
+[  843.471518]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  843.471518]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  843.471518]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  843.471518]  ? selinux_file_permission+0x3bf/0x530
+[  843.471518]  vfs_read+0x16c/0xb10
+[  843.471518]  ? __pfx_vfs_read+0x10/0x10
+[  843.471518]  ? lock_acquire+0x2c0/0x300
+[  843.471518]  ? mas_walk+0x53/0x710
+[  843.471518]  ? lock_release+0x24f/0x300
+[  843.471518]  ? __fget_files+0x1af/0x2f0
+[  843.471518]  ksys_read+0x17d/0x200
+[  843.471518]  ? __pfx_ksys_read+0x10/0x10
+[  843.471518]  ? do_syscall_64+0x87/0x6a0
+[  843.471518]  do_syscall_64+0xf3/0x6a0
+[  843.471518]  ? exc_page_fault+0xa2/0xc0
+[  843.471518]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  843.471518] RIP: 0033:0x7fefc72d2a9a
+[  843.471518] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  843.471518] RSP: 002b:00007fefc21b0da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  843.471518] RAX: ffffffffffffffda RBX: bb6f6938d8419c31 RCX: 00007fefc72d2a9a
+[  843.471518] RDX: 0000000000000078 RSI: 00007fefb8000b70 RDI: 0000000000000005
+[  843.471518] RBP: 00007fefc21b0dc0 R08: 0000000000000000 R09: 00000000000d03df
+[  843.471518] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefb8002bc0
+[  843.471518] R13: 0000000000000078 R14: 000000000000003c R15: 0000000000000000
+[  843.471518]  </TASK>
+[  844.478165] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  844.478985] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  844.478985] preempt_count: 1, expected: 0
+[  844.478985] RCU nest depth: 0, expected: 0
+[  844.478985] INFO: lockdep is turned off.
+[  844.493689] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  844.493699] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  844.493701] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  844.493704] Call Trace:
+[  844.493709]  <TASK>
+[  844.493712]  dump_stack_lvl+0x5d/0x80
+[  844.493857]  __might_resched.cold+0x1a7/0x21f
+[  844.493864]  ? __pfx___might_resched+0x10/0x10
+[  844.493912]  ? lock_acquire+0x2c0/0x300
+[  844.493919]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  844.493924]  __might_fault+0x61/0x140
+[  844.493972]  _copy_to_user+0x22/0x70
+[  844.493980]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  844.493988]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  844.493992]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  844.493997]  ? selinux_file_permission+0x3bf/0x530
+[  844.494001]  ? sched_clock_cpu+0x133/0x570
+[  844.494006]  vfs_read+0x16c/0xb10
+[  844.494012]  ? finish_task_switch.isra.0+0x124/0x530
+[  844.494016]  ? __pfx_vfs_read+0x10/0x10
+[  844.494021]  ? lock_acquire+0x2c0/0x300
+[  844.494025]  ? finish_task_switch.isra.0+0x167/0x530
+[  844.494029]  ? lock_release+0x24f/0x300
+[  844.494034]  ? __fget_files+0x1af/0x2f0
+[  844.494040]  ksys_read+0x17d/0x200
+[  844.494043]  ? __pfx_ksys_read+0x10/0x10
+[  844.494047]  ? do_syscall_64+0x87/0x6a0
+[  844.494053]  do_syscall_64+0xf3/0x6a0
+[  844.494057]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  844.494062] RIP: 0033:0x7fefc72d2a9a
+[  844.494067] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  844.494071] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  844.494077] RAX: ffffffffffffffda RBX: b61c5d86bfa0f8a9 RCX: 00007fefc72d2a9a
+[  844.494080] RDX: 0000000000000078 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  844.494082] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 00000000000bf974
+[  844.494085] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  844.494087] R13: 0000000000000078 R14: 0000000000000078 R15: 0000000000000000
+[  844.494092]  </TASK>
+[  845.485583] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  845.486506] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3259, name: sbstress
+[  845.486506] preempt_count: 1, expected: 0
+[  845.501999] RCU nest depth: 0, expected: 0
+[  845.502921] INFO: lockdep is turned off.
+[  845.502921] CPU: 0 UID: 0 PID: 3259 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  845.502921] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  845.502921] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  845.502921] Call Trace:
+[  845.502921]  <TASK>
+[  845.502921]  dump_stack_lvl+0x5d/0x80
+[  845.502921]  __might_resched.cold+0x1a7/0x21f
+[  845.502921]  ? __pfx___might_resched+0x10/0x10
+[  845.502921]  ? lock_acquire+0x2c0/0x300
+[  845.502921]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  845.502921]  __might_fault+0x61/0x140
+[  845.502921]  _copy_to_user+0x22/0x70
+[  845.502921]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  845.502921]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  845.502921]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  845.502921]  ? __pfx___schedule+0x10/0x10
+[  845.502921]  ? selinux_file_permission+0x3bf/0x530
+[  845.502921]  vfs_read+0x16c/0xb10
+[  845.502921]  ? irqentry_exit+0x118/0x660
+[  845.502921]  ? __pfx_vfs_read+0x10/0x10
+[  845.502921]  ? lock_acquire+0x2c0/0x300
+[  845.502921]  ? lock_release+0x24f/0x300
+[  845.502921]  ? __fget_files+0x1af/0x2f0
+[  845.502921]  ksys_read+0x17d/0x200
+[  845.502921]  ? __pfx_ksys_read+0x10/0x10
+[  845.502921]  ? do_syscall_64+0x87/0x6a0
+[  845.502921]  do_syscall_64+0xf3/0x6a0
+[  845.502921]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  845.502921] RIP: 0033:0x7fefc72d2a9a
+[  845.502921] Code: 55 48 89 e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 b8 ca f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 2e 44 89 c7 48 89 45 f8 e8 12 cb f7 ff 48 8b
+[  845.502921] RSP: 002b:00007fefc31b2da0 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  845.502921] RAX: ffffffffffffffda RBX: 26cb7419524237a7 RCX: 00007fefc72d2a9a
+[  845.502921] RDX: 00000000000001e0 RSI: 00007fefbc000b70 RDI: 0000000000000003
+[  845.502921] RBP: 00007fefc31b2dc0 R08: 0000000000000000 R09: 00000000000cb2c9
+[  845.502921] R10: 0000000053425052 R11: 0000000000000246 R12: 00007fefbc002bc0
+[  845.502921] R13: 00000000000001e0 R14: 0000000000000078 R15: 0000000000000000
+[  845.502921]  </TASK>
+[  846.495487] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  846.496206] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3266, name: sbstress
+[  846.496206] preempt_count: 1, expected: 0
+[  846.496206] RCU nest depth: 0, expected: 0
+[  846.496206] INFO: lockdep is turned off.
+[  846.496206] CPU: 1 UID: 0 PID: 3266 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  846.496206] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  846.496206] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  846.496206] Call Trace:
+[  846.496206]  <TASK>
+[  846.496206]  dump_stack_lvl+0x5d/0x80
+[  846.496206]  __might_resched.cold+0x1a7/0x21f
+[  846.496206]  ? __pfx___might_resched+0x10/0x10
+[  846.496206]  ? do_raw_spin_lock+0x123/0x260
+[  846.496206]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  846.496206]  __might_fault+0x61/0x140
+[  846.496206]  _copy_from_user+0x26/0xa0
+[  846.496206]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  846.496206]  ? __pfx___fsnotify_parent+0x10/0x10
+[  846.496206]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  846.496206]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  846.496206]  ? finish_task_switch.isra.0+0xea/0x530
+[  846.496206]  ? selinux_file_permission+0x3bf/0x530
+[  846.496206]  vfs_write+0x1c6/0x1000
+[  846.496206]  ? __pfx_vfs_write+0x10/0x10
+[  846.496206]  ? lock_acquire+0x2c0/0x300
+[  846.496206]  ? __pfx___schedule+0x10/0x10
+[  846.496206]  ? finish_task_switch.isra.0+0xea/0x530
+[  846.496206]  ? lock_release+0x24f/0x300
+[  846.496206]  ? __fget_files+0x1af/0x2f0
+[  846.496206]  ksys_write+0x17d/0x200
+[  846.496206]  ? __pfx_ksys_write+0x10/0x10
+[  846.496206]  ? trace_hardirqs_on+0x53/0x1a0
+[  846.496206]  ? do_syscall_64+0x87/0x6a0
+[  846.496206]  do_syscall_64+0xf3/0x6a0
+[  846.496206]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  846.496206] RIP: 0033:0x7fefc72d35ad
+[  846.496206] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  846.496206] RSP: 002b:00007fefb37fddd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  846.496206] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  846.496206] RDX: 000000000000003c RSI: 00007fefb37fde30 RDI: 000000000000000a
+[  846.496206] RBP: 00007fefb37fddf0 R08: 0000000000000000 R09: 0000000000000004
+[  846.496206] R10: 0000000000000000 R11: 0000000000000293 R12: 00000000cd5ec941
+[  846.496206] R13: 00007fefb37fde30 R14: 00000000048d159c R15: 00000000000eff0f
+[  846.496206]  </TASK>
+[  847.508508] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  847.509444] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3265, name: sbstress
+[  847.509444] preempt_count: 1, expected: 0
+[  847.509444] RCU nest depth: 0, expected: 0
+[  847.509444] INFO: lockdep is turned off.
+[  847.509444] CPU: 3 UID: 0 PID: 3265 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  847.509444] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  847.509444] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  847.509444] Call Trace:
+[  847.509444]  <TASK>
+[  847.509444]  dump_stack_lvl+0x5d/0x80
+[  847.509444]  __might_resched.cold+0x1a7/0x21f
+[  847.509444]  ? preempt_schedule+0x49/0x80
+[  847.509444]  ? __pfx___might_resched+0x10/0x10
+[  847.509444]  ? do_raw_spin_lock+0x123/0x260
+[  847.509444]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  847.509444]  __might_fault+0x61/0x140
+[  847.509444]  _copy_from_user+0x26/0xa0
+[  847.509444]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  847.509444]  ? preempt_schedule_irq+0x77/0x90
+[  847.509444]  ? __pfx___fsnotify_parent+0x10/0x10
+[  847.509444]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  847.509444]  ? selinux_file_permission+0x3bf/0x530
+[  847.509444]  ? preempt_schedule_irq+0x77/0x90
+[  847.509444]  vfs_write+0x1c6/0x1000
+[  847.509444]  ? __pfx_vfs_write+0x10/0x10
+[  847.509444]  ? lock_acquire+0x2c0/0x300
+[  847.509444]  ? lock_release+0x24f/0x300
+[  847.509444]  ? __fget_files+0x1af/0x2f0
+[  847.509444]  ksys_write+0x17d/0x200
+[  847.509444]  ? __pfx_ksys_write+0x10/0x10
+[  847.509444]  ? do_syscall_64+0x87/0x6a0
+[  847.509444]  do_syscall_64+0xf3/0x6a0
+[  847.509444]  ? __irq_exit_rcu+0x3c/0xf0
+[  847.509444]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  847.509444] RIP: 0033:0x7fefc72d35ad
+[  847.509444] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  847.509444] RSP: 002b:00007fefb3ffedd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  847.509444] RAX: ffffffffffffffda RBX: 000000000000003c RCX: 00007fefc72d35ad
+[  847.509444] RDX: 000000000000003c RSI: 00007fefb3ffee30 RDI: 0000000000000009
+[  847.509444] RBP: 00007fefb3ffedf0 R08: 0000000000000000 R09: 0000000000000003
+[  847.509444] R10: 0000000000000000 R11: 0000000000000293 R12: 00000000103ce93b
+[  847.509444] R13: 00007fefb3ffee30 R14: 000000000369d035 R15: 00000000000f2b90
+[  847.509444]  </TASK>
+[  848.202926] sbpipe-test: END run-20261223-115300/T17
+[  848.302162] sbpipe-test: BEGIN run-20261223-115300/T18
+[  848.509894] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  848.510817] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3309, name: sbstress
+[  848.510817] preempt_count: 1, expected: 0
+[  848.510817] RCU nest depth: 0, expected: 0
+[  848.510817] INFO: lockdep is turned off.
+[  848.510817] CPU: 2 UID: 0 PID: 3309 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  848.510817] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  848.510817] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  848.510817] Call Trace:
+[  848.510817]  <TASK>
+[  848.510817]  dump_stack_lvl+0x5d/0x80
+[  848.510817]  __might_resched.cold+0x1a7/0x21f
+[  848.510817]  ? __pfx___might_resched+0x10/0x10
+[  848.510817]  ? lock_acquire+0x2c0/0x300
+[  848.510817]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  848.510817]  __might_fault+0x61/0x140
+[  848.510817]  _copy_to_user+0x22/0x70
+[  848.510817]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  848.510817]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  848.510817]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  848.510817]  ? selinux_file_permission+0x3bf/0x530
+[  848.510817]  ? lock_release+0x24f/0x300
+[  848.510817]  vfs_read+0x16c/0xb10
+[  848.510817]  ? __pfx_vfs_read+0x10/0x10
+[  848.510817]  ? mas_walk+0x53/0x710
+[  848.510817]  ksys_read+0x17d/0x200
+[  848.510817]  ? __pfx_ksys_read+0x10/0x10
+[  848.510817]  ? do_syscall_64+0x87/0x6a0
+[  848.510817]  do_syscall_64+0xf3/0x6a0
+[  848.510817]  ? exc_page_fault+0xa2/0xc0
+[  848.510817]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  848.510817] RIP: 0033:0x7fd197427a61
+[  848.510817] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  848.510817] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  848.510817] RAX: ffffffffffffffda RBX: d05badc9820fa55d RCX: 00007fd197427a61
+[  848.510817] RDX: 0000000000000138 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  848.510817] RBP: 00005580c46972b0 R08: 0000000000000003 R09: 0000000000000e19
+[  848.510817] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  848.510817] R13: 0000000000000138 R14: 0000000000000034 R15: 0000000000000000
+[  848.510817]  </TASK>
+[  849.523807] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  849.524678] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3312, name: sbstress
+[  849.524678] preempt_count: 1, expected: 0
+[  849.524678] RCU nest depth: 0, expected: 0
+[  849.524678] INFO: lockdep is turned off.
+[  849.539189] CPU: 0 UID: 0 PID: 3312 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  849.539196] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  849.539198] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  849.539200] Call Trace:
+[  849.539204]  <TASK>
+[  849.539207]  dump_stack_lvl+0x5d/0x80
+[  849.539214]  __might_resched.cold+0x1a7/0x21f
+[  849.539218]  ? preempt_schedule+0x49/0x80
+[  849.539223]  ? __pfx___might_resched+0x10/0x10
+[  849.539228]  ? do_raw_spin_lock+0x123/0x260
+[  849.539231]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  849.539234]  __might_fault+0x61/0x140
+[  849.539237]  _copy_from_user+0x26/0xa0
+[  849.539244]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  849.539248]  ? __pfx___fsnotify_parent+0x10/0x10
+[  849.539252]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  849.539255]  ? __resched_curr+0x44e/0x730
+[  849.539259]  ? update_curr+0x6f/0x2f0
+[  849.539263]  ? selinux_file_permission+0x3bf/0x530
+[  849.539267]  vfs_write+0x1c6/0x1000
+[  849.539271]  ? finish_task_switch.isra.0+0x124/0x530
+[  849.539274]  ? __pfx_vfs_write+0x10/0x10
+[  849.539277]  ? _raw_spin_unlock+0x1e/0x40
+[  849.539328]  ? finish_task_switch.isra.0+0x124/0x530
+[  849.539331]  ? finish_task_switch.isra.0+0xea/0x530
+[  849.539334]  ? __schedule+0x1ae6/0x42a0
+[  849.539339]  ksys_write+0x17d/0x200
+[  849.539342]  ? __pfx_ksys_write+0x10/0x10
+[  849.539344]  ? do_syscall_64+0x87/0x6a0
+[  849.539348]  do_syscall_64+0xf3/0x6a0
+[  849.539351]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  849.539355] RIP: 0033:0x7fd197428574
+[  849.539359] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  849.539361] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  849.539365] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  849.539368] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  849.539369] RBP: 0000000000000034 R08: 00000000000000df R09: 0000000000000001
+[  849.539371] R10: 0000000000000000 R11: 0000000000000202 R12: 000000007e09701e
+[  849.539372] R13: 00007fff51f3fa40 R14: 0000000001234567 R15: 000000000000d731
+[  849.539376]  </TASK>
+[  850.526800] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  850.527724] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3313, name: sbstress
+[  850.527724] preempt_count: 1, expected: 0
+[  850.527724] RCU nest depth: 0, expected: 0
+[  850.527724] INFO: lockdep is turned off.
+[  850.527724] CPU: 3 UID: 0 PID: 3313 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  850.527724] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  850.527724] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  850.527724] Call Trace:
+[  850.527724]  <TASK>
+[  850.527724]  dump_stack_lvl+0x5d/0x80
+[  850.527724]  __might_resched.cold+0x1a7/0x21f
+[  850.527724]  ? preempt_schedule+0x49/0x80
+[  850.527724]  ? __pfx___might_resched+0x10/0x10
+[  850.527724]  ? do_raw_spin_lock+0x123/0x260
+[  850.527724]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  850.527724]  __might_fault+0x61/0x140
+[  850.527724]  _copy_from_user+0x26/0xa0
+[  850.527724]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  850.527724]  ? __pfx___fsnotify_parent+0x10/0x10
+[  850.527724]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  850.527724]  ? selinux_file_permission+0x3bf/0x530
+[  850.527724]  vfs_write+0x1c6/0x1000
+[  850.527724]  ? trace_hardirqs_on+0x19/0x1a0
+[  850.527724]  ? __pfx_vfs_write+0x10/0x10
+[  850.527724]  ? irqentry_exit+0x118/0x660
+[  850.527724]  ? trace_hardirqs_off_finish+0x153/0x1a0
+[  850.527724]  ? finish_task_switch.isra.0+0xea/0x530
+[  850.527724]  ? vfs_write+0x650/0x1000
+[  850.527724]  ksys_write+0x17d/0x200
+[  850.527724]  ? __pfx_ksys_write+0x10/0x10
+[  850.527724]  ? trace_hardirqs_on+0x53/0x1a0
+[  850.527724]  ? do_syscall_64+0x87/0x6a0
+[  850.527724]  do_syscall_64+0xf3/0x6a0
+[  850.527724]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  850.527724] RIP: 0033:0x7fd197428574
+[  850.527724] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  850.527724] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  850.527724] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  850.527724] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  850.527724] RBP: 0000000000000034 R08: 000000000000000c R09: 0000000000000002
+[  850.527724] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000aa8a21f5
+[  850.527724] R13: 00007fff51f3fa40 R14: 0000000002468ace R15: 0000000000016cd1
+[  850.527724]  </TASK>
+[  851.535000] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  851.535889] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3310, name: sbstress
+[  851.535889] preempt_count: 1, expected: 0
+[  851.535889] RCU nest depth: 0, expected: 0
+[  851.535889] INFO: lockdep is turned off.
+[  851.535889] CPU: 2 UID: 0 PID: 3310 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  851.535889] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  851.535889] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  851.535889] Call Trace:
+[  851.535889]  <TASK>
+[  851.535889]  dump_stack_lvl+0x5d/0x80
+[  851.535889]  __might_resched.cold+0x1a7/0x21f
+[  851.535889]  ? __pfx___might_resched+0x10/0x10
+[  851.535889]  ? lock_acquire+0x2c0/0x300
+[  851.535889]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  851.535889]  __might_fault+0x61/0x140
+[  851.535889]  _copy_to_user+0x22/0x70
+[  851.535889]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  851.535889]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  851.535889]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  851.535889]  ? selinux_file_permission+0x3bf/0x530
+[  851.535889]  ? sched_clock_cpu+0x133/0x570
+[  851.535889]  vfs_read+0x16c/0xb10
+[  851.535889]  ? finish_task_switch.isra.0+0x124/0x530
+[  851.535889]  ? __pfx_vfs_read+0x10/0x10
+[  851.535889]  ? _raw_spin_unlock+0x1e/0x40
+[  851.535889]  ? finish_task_switch.isra.0+0x124/0x530
+[  851.535889]  ? finish_task_switch.isra.0+0xea/0x530
+[  851.535889]  ? __schedule+0x1ae6/0x42a0
+[  851.535889]  ? lapic_next_event+0x10/0x20
+[  851.535889]  ksys_read+0x17d/0x200
+[  851.535889]  ? __pfx_ksys_read+0x10/0x10
+[  851.535889]  ? do_syscall_64+0x87/0x6a0
+[  851.535889]  do_syscall_64+0xf3/0x6a0
+[  851.535889]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  851.535889] RIP: 0033:0x7fd197427a61
+[  851.535889] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  851.535889] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  851.535889] RAX: ffffffffffffffda RBX: 331624c37aba981d RCX: 00007fd197427a61
+[  851.535889] RDX: 0000000000000138 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  851.535889] RBP: 00005580c46972b0 R08: 000000000000001f R09: 000000000001fbec
+[  851.535889] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  851.535889] R13: 0000000000000138 R14: 0000000000000034 R15: 0000000000000000
+[  851.535889]  </TASK>
+[  852.549708] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  852.550650] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3315, name: sbstress
+[  852.550650] preempt_count: 1, expected: 0
+[  852.550650] RCU nest depth: 0, expected: 0
+[  852.550650] INFO: lockdep is turned off.
+[  852.550650] CPU: 2 UID: 0 PID: 3315 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  852.550650] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  852.550650] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  852.550650] Call Trace:
+[  852.550650]  <TASK>
+[  852.550650]  dump_stack_lvl+0x5d/0x80
+[  852.550650]  __might_resched.cold+0x1a7/0x21f
+[  852.550650]  ? preempt_schedule+0x49/0x80
+[  852.550650]  ? __pfx___might_resched+0x10/0x10
+[  852.550650]  ? do_raw_spin_lock+0x123/0x260
+[  852.550650]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  852.550650]  __might_fault+0x61/0x140
+[  852.550650]  _copy_from_user+0x26/0xa0
+[  852.550650]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  852.550650]  ? trace_hardirqs_on+0x19/0x1a0
+[  852.550650]  ? __pfx___fsnotify_parent+0x10/0x10
+[  852.550650]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  852.550650]  ? selinux_file_permission+0x3bf/0x530
+[  852.550650]  ? trace_hardirqs_on+0x53/0x1a0
+[  852.550650]  vfs_write+0x1c6/0x1000
+[  852.550650]  ? __pfx_vfs_write+0x10/0x10
+[  852.550650]  ? __pfx___schedule+0x10/0x10
+[  852.550650]  ? trace_hardirqs_on+0x53/0x1a0
+[  852.550650]  ? preempt_schedule_irq+0x77/0x90
+[  852.550650]  ? irqentry_exit+0x118/0x660
+[  852.550650]  ? trace_hardirqs_on+0x19/0x1a0
+[  852.550650]  ? preempt_schedule_irq+0x77/0x90
+[  852.550650]  ? irqentry_exit+0x118/0x660
+[  852.550650]  ? trace_hardirqs_off_finish+0x153/0x1a0
+[  852.550650]  ksys_write+0x17d/0x200
+[  852.550650]  ? __pfx_ksys_write+0x10/0x10
+[  852.550650]  ? trace_hardirqs_on+0x53/0x1a0
+[  852.550650]  ? do_syscall_64+0x87/0x6a0
+[  852.550650]  do_syscall_64+0xf3/0x6a0
+[  852.550650]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  852.550650] RIP: 0033:0x7fd197428574
+[  852.550650] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  852.550650] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  852.550650] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  852.550650] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  852.550650] RBP: 0000000000000034 R08: 000000000000000a R09: 0000000000000004
+[  852.550650] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000a8a39cb2
+[  852.550650] R13: 00007fff51f3fa40 R14: 00000000048d159c R15: 000000000002a4d0
+[  852.550650]  </TASK>
+[  853.557002] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  853.557879] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3312, name: sbstress
+[  853.557879] preempt_count: 1, expected: 0
+[  853.557879] RCU nest depth: 0, expected: 0
+[  853.557879] INFO: lockdep is turned off.
+[  853.557879] CPU: 0 UID: 0 PID: 3312 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  853.557879] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  853.557879] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  853.557879] Call Trace:
+[  853.557879]  <TASK>
+[  853.557879]  dump_stack_lvl+0x5d/0x80
+[  853.557879]  __might_resched.cold+0x1a7/0x21f
+[  853.557879]  ? preempt_schedule+0x49/0x80
+[  853.557879]  ? __pfx___might_resched+0x10/0x10
+[  853.557879]  ? do_raw_spin_lock+0x123/0x260
+[  853.557879]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  853.557879]  __might_fault+0x61/0x140
+[  853.557879]  _copy_from_user+0x26/0xa0
+[  853.557879]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  853.557879]  ? __pfx___fsnotify_parent+0x10/0x10
+[  853.557879]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  853.557879]  ? __resched_curr+0x44e/0x730
+[  853.557879]  ? update_curr+0x6f/0x2f0
+[  853.557879]  ? selinux_file_permission+0x3bf/0x530
+[  853.557879]  vfs_write+0x1c6/0x1000
+[  853.557879]  ? finish_task_switch.isra.0+0x124/0x530
+[  853.557879]  ? __pfx_vfs_write+0x10/0x10
+[  853.557879]  ? _raw_spin_unlock+0x1e/0x40
+[  853.557879]  ? finish_task_switch.isra.0+0x124/0x530
+[  853.557879]  ? finish_task_switch.isra.0+0xea/0x530
+[  853.557879]  ? __schedule+0x1ae6/0x42a0
+[  853.557879]  ksys_write+0x17d/0x200
+[  853.557879]  ? __pfx_ksys_write+0x10/0x10
+[  853.557879]  ? do_syscall_64+0x87/0x6a0
+[  853.557879]  do_syscall_64+0xf3/0x6a0
+[  853.557879]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  853.557879] RIP: 0033:0x7fd197428574
+[  853.557879] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  853.557879] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  853.557879] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  853.557879] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  853.557879] RBP: 0000000000000034 R08: 00000000000000cb R09: 0000000000000001
+[  853.557879] R10: 0000000000000000 R11: 0000000000000202 R12: 000000006a352167
+[  853.557879] R13: 00007fff51f3fa40 R14: 0000000001234567 R15: 000000000003564a
+[  853.557879]  </TASK>
+[  854.562954] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  854.563854] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3310, name: sbstress
+[  854.563854] preempt_count: 1, expected: 0
+[  854.563854] RCU nest depth: 0, expected: 0
+[  854.563854] INFO: lockdep is turned off.
+[  854.563854] CPU: 3 UID: 0 PID: 3310 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  854.563854] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  854.563854] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  854.563854] Call Trace:
+[  854.563854]  <TASK>
+[  854.563854]  dump_stack_lvl+0x5d/0x80
+[  854.563854]  __might_resched.cold+0x1a7/0x21f
+[  854.563854]  ? __pfx___might_resched+0x10/0x10
+[  854.563854]  ? lock_acquire+0x2c0/0x300
+[  854.563854]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  854.563854]  __might_fault+0x61/0x140
+[  854.563854]  _copy_to_user+0x22/0x70
+[  854.563854]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  854.563854]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  854.563854]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  854.563854]  ? selinux_file_permission+0x3bf/0x530
+[  854.563854]  vfs_read+0x16c/0xb10
+[  854.563854]  ? __pfx_vfs_read+0x10/0x10
+[  854.563854]  ? mas_walk+0x53/0x710
+[  854.563854]  ? irqentry_exit+0x118/0x660
+[  854.563854]  ? trace_hardirqs_on+0x19/0x1a0
+[  854.563854]  ? irqentry_enter+0x2a/0xe0
+[  854.563854]  ? irqentry_exit+0x118/0x660
+[  854.563854]  ? trace_hardirqs_off_finish+0x153/0x1a0
+[  854.563854]  ksys_read+0x17d/0x200
+[  854.563854]  ? __pfx_ksys_read+0x10/0x10
+[  854.563854]  ? trace_hardirqs_on+0x53/0x1a0
+[  854.563854]  ? do_syscall_64+0x87/0x6a0
+[  854.563854]  do_syscall_64+0xf3/0x6a0
+[  854.563854]  ? exc_page_fault+0xa2/0xc0
+[  854.563854]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  854.563854] RIP: 0033:0x7fd197427a61
+[  854.563854] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  854.563854] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  854.563854] RAX: ffffffffffffffda RBX: 0ef72aa84e6adab9 RCX: 00007fd197427a61
+[  854.563854] RDX: 0000000000000068 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  854.563854] RBP: 00005580c46972b0 R08: 000000000000003f R09: 000000000003c695
+[  854.563854] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  854.563854] R13: 0000000000000068 R14: 0000000000000034 R15: 0000000000000000
+[  854.563854]  </TASK>
+[  855.564760] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  855.565607] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3311, name: sbstress
+[  855.565607] preempt_count: 1, expected: 0
+[  855.565607] RCU nest depth: 0, expected: 0
+[  855.565607] INFO: lockdep is turned off.
+[  855.565607] CPU: 0 UID: 0 PID: 3311 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  855.565607] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  855.565607] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  855.565607] Call Trace:
+[  855.565607]  <TASK>
+[  855.565607]  dump_stack_lvl+0x5d/0x80
+[  855.565607]  __might_resched.cold+0x1a7/0x21f
+[  855.565607]  ? __pfx___might_resched+0x10/0x10
+[  855.565607]  ? lock_acquire+0x2c0/0x300
+[  855.565607]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  855.565607]  __might_fault+0x61/0x140
+[  855.565607]  _copy_to_user+0x22/0x70
+[  855.565607]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  855.565607]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  855.565607]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  855.565607]  ? selinux_file_permission+0x3bf/0x530
+[  855.565607]  vfs_read+0x16c/0xb10
+[  855.565607]  ? __pfx_vfs_read+0x10/0x10
+[  855.565607]  ? mas_walk+0x53/0x710
+[  855.565607]  ksys_read+0x17d/0x200
+[  855.565607]  ? __pfx_ksys_read+0x10/0x10
+[  855.565607]  ? do_syscall_64+0x87/0x6a0
+[  855.565607]  do_syscall_64+0xf3/0x6a0
+[  855.565607]  ? exc_page_fault+0xa2/0xc0
+[  855.565607]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  855.565607] RIP: 0033:0x7fd197427a61
+[  855.565607] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  855.565607] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  855.565607] RAX: ffffffffffffffda RBX: d0b9d7dae0f563e3 RCX: 00007fd197427a61
+[  855.565607] RDX: 00000000000000d0 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  855.565607] RBP: 00005580c46972b0 R08: 00000000000000ff R09: 0000000000047937
+[  855.565607] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  855.565607] R13: 00000000000000d0 R14: 0000000000000034 R15: 0000000000000000
+[  855.565607]  </TASK>
+[  856.569603] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  856.570479] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3309, name: sbstress
+[  856.570479] preempt_count: 1, expected: 0
+[  856.570479] RCU nest depth: 0, expected: 0
+[  856.570479] INFO: lockdep is turned off.
+[  856.570479] CPU: 3 UID: 0 PID: 3309 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  856.570479] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  856.570479] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  856.570479] Call Trace:
+[  856.570479]  <TASK>
+[  856.570479]  dump_stack_lvl+0x5d/0x80
+[  856.570479]  __might_resched.cold+0x1a7/0x21f
+[  856.570479]  ? __pfx___might_resched+0x10/0x10
+[  856.570479]  ? lock_acquire+0x2c0/0x300
+[  856.570479]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  856.570479]  __might_fault+0x61/0x140
+[  856.570479]  _copy_to_user+0x22/0x70
+[  856.570479]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  856.570479]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  856.570479]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  856.570479]  ? __pte_offset_map+0x42/0x210
+[  856.570479]  ? selinux_file_permission+0x3bf/0x530
+[  856.570479]  ? lock_release+0x24f/0x300
+[  856.570479]  vfs_read+0x16c/0xb10
+[  856.570479]  ? __pfx_vfs_read+0x10/0x10
+[  856.570479]  ? mas_walk+0x53/0x710
+[  856.570479]  ksys_read+0x17d/0x200
+[  856.570479]  ? __pfx_ksys_read+0x10/0x10
+[  856.570479]  ? do_syscall_64+0x87/0x6a0
+[  856.570479]  do_syscall_64+0xf3/0x6a0
+[  856.570479]  ? exc_page_fault+0xa2/0xc0
+[  856.570479]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  856.570479] RIP: 0033:0x7fd197427a61
+[  856.570479] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  856.570479] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  856.570479] RAX: ffffffffffffffda RBX: 31af35f211aa5bbf RCX: 00007fd197427a61
+[  856.570479] RDX: 00000000000001a0 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  856.570479] RBP: 00005580c46972b0 R08: 0000000000000007 R09: 0000000000045db2
+[  856.570479] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  856.570479] R13: 00000000000001a0 R14: 0000000000000034 R15: 0000000000000000
+[  856.570479]  </TASK>
+[  857.576864] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  857.577792] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3310, name: sbstress
+[  857.577792] preempt_count: 1, expected: 0
+[  857.577792] RCU nest depth: 0, expected: 0
+[  857.577792] INFO: lockdep is turned off.
+[  857.577792] CPU: 2 UID: 0 PID: 3310 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  857.577792] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  857.577792] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  857.577792] Call Trace:
+[  857.577792]  <TASK>
+[  857.577792]  dump_stack_lvl+0x5d/0x80
+[  857.577792]  __might_resched.cold+0x1a7/0x21f
+[  857.577792]  ? __pfx___might_resched+0x10/0x10
+[  857.577792]  ? lock_acquire+0x2c0/0x300
+[  857.577792]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  857.577792]  __might_fault+0x61/0x140
+[  857.577792]  _copy_to_user+0x22/0x70
+[  857.577792]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  857.577792]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  857.577792]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  857.577792]  ? selinux_file_permission+0x3bf/0x530
+[  857.577792]  vfs_read+0x16c/0xb10
+[  857.577792]  ? __pfx_vfs_read+0x10/0x10
+[  857.577792]  ? mas_walk+0x53/0x710
+[  857.577792]  ksys_read+0x17d/0x200
+[  857.577792]  ? __pfx_ksys_read+0x10/0x10
+[  857.577792]  ? do_syscall_64+0x87/0x6a0
+[  857.577792]  do_syscall_64+0xf3/0x6a0
+[  857.577792]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  857.577792] RIP: 0033:0x7fd197427a61
+[  857.577792] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  857.577792] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  857.577792] RAX: ffffffffffffffda RBX: ffd83b7e97777ce6 RCX: 00007fd197427a61
+[  857.577792] RDX: 000000000000016c RSI: 00005580c46972b0 RDI: 0000000000000003
+[  857.577792] RBP: 00005580c46972b0 R08: 0000000000000007 R09: 0000000000059d62
+[  857.577792] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  857.577792] R13: 000000000000016c R14: 0000000000000034 R15: 0000000000000000
+[  857.577792]  </TASK>
+[  858.585939] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  858.586808] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3313, name: sbstress
+[  858.586808] preempt_count: 1, expected: 0
+[  858.586808] RCU nest depth: 0, expected: 0
+[  858.586808] INFO: lockdep is turned off.
+[  858.586808] CPU: 2 UID: 0 PID: 3313 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  858.586808] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  858.586808] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  858.586808] Call Trace:
+[  858.586808]  <TASK>
+[  858.586808]  dump_stack_lvl+0x5d/0x80
+[  858.586808]  __might_resched.cold+0x1a7/0x21f
+[  858.586808]  ? __pfx___might_resched+0x10/0x10
+[  858.586808]  ? do_raw_spin_lock+0x123/0x260
+[  858.586808]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  858.586808]  __might_fault+0x61/0x140
+[  858.586808]  _copy_from_user+0x26/0xa0
+[  858.586808]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  858.586808]  ? pick_next_task_fair+0x129b/0x1fe0
+[  858.586808]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  858.586808]  ? ktime_get+0x9c/0x1f0
+[  858.586808]  ? selinux_file_permission+0x3bf/0x530
+[  858.586808]  vfs_write+0x1c6/0x1000
+[  858.586808]  ? finish_task_switch.isra.0+0x124/0x530
+[  858.586808]  ? __pfx_vfs_write+0x10/0x10
+[  858.586808]  ? _raw_spin_unlock+0x1e/0x40
+[  858.586808]  ? finish_task_switch.isra.0+0x124/0x530
+[  858.586808]  ? finish_task_switch.isra.0+0xea/0x530
+[  858.586808]  ? __schedule+0x1ae6/0x42a0
+[  858.586808]  ? lapic_next_event+0x10/0x20
+[  858.586808]  ksys_write+0x17d/0x200
+[  858.586808]  ? __pfx_ksys_write+0x10/0x10
+[  858.586808]  ? irqentry_exit+0xd2/0x660
+[  858.586808]  ? do_syscall_64+0x87/0x6a0
+[  858.586808]  do_syscall_64+0xf3/0x6a0
+[  858.586808]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  858.586808] RIP: 0033:0x7fd197428574
+[  858.586808] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  858.586808] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  858.586808] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  858.586808] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  858.586808] RBP: 0000000000000034 R08: 0000000000000081 R09: 0000000000000002
+[  858.586808] R10: 0000000000000000 R11: 0000000000000202 R12: 000000001fa37e53
+[  858.586808] R13: 00007fff51f3fa40 R14: 0000000002468ace R15: 000000000006e88f
+[  858.586808]  </TASK>
+[  859.589893] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  859.590804] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3313, name: sbstress
+[  859.590804] preempt_count: 1, expected: 0
+[  859.590804] RCU nest depth: 0, expected: 0
+[  859.590804] INFO: lockdep is turned off.
+[  859.590804] CPU: 2 UID: 0 PID: 3313 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  859.590804] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  859.590804] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  859.590804] Call Trace:
+[  859.590804]  <TASK>
+[  859.590804]  dump_stack_lvl+0x5d/0x80
+[  859.590804]  __might_resched.cold+0x1a7/0x21f
+[  859.590804]  ? preempt_schedule+0x49/0x80
+[  859.590804]  ? __pfx___might_resched+0x10/0x10
+[  859.590804]  ? do_raw_spin_lock+0x123/0x260
+[  859.590804]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  859.590804]  __might_fault+0x61/0x140
+[  859.590804]  _copy_from_user+0x26/0xa0
+[  859.590804]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  859.590804]  ? trace_hardirqs_on+0x19/0x1a0
+[  859.590804]  ? __pfx___fsnotify_parent+0x10/0x10
+[  859.590804]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  859.590804]  ? select_task_rq_fair+0x28d/0x42f0
+[  859.590804]  ? selinux_file_permission+0x3bf/0x530
+[  859.590804]  ? trace_hardirqs_on+0x53/0x1a0
+[  859.590804]  vfs_write+0x1c6/0x1000
+[  859.590804]  ? do_raw_spin_lock+0x123/0x260
+[  859.590804]  ? lock_acquire+0x2c0/0x300
+[  859.590804]  ? __pfx_vfs_write+0x10/0x10
+[  859.590804]  ? lock_release+0x24f/0x300
+[  859.590804]  ? __schedule+0x1a02/0x42a0
+[  859.590804]  ? trace_hardirqs_on+0x19/0x1a0
+[  859.590804]  ? __schedule+0x1ae6/0x42a0
+[  859.590804]  ? trace_hardirqs_on+0x19/0x1a0
+[  859.590804]  ksys_write+0x17d/0x200
+[  859.590804]  ? __pfx_ksys_write+0x10/0x10
+[  859.590804]  ? do_syscall_64+0x87/0x6a0
+[  859.590804]  do_syscall_64+0xf3/0x6a0
+[  859.590804]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  859.590804] RIP: 0033:0x7fd197428574
+[  859.590804] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  859.590804] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  859.590804] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  859.590804] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  859.590804] RBP: 0000000000000034 R08: 000000000000006a R09: 0000000000000002
+[  859.590804] R10: 0000000000000000 R11: 0000000000000202 R12: 0000000008f091a6
+[  859.590804] R13: 00007fff51f3fa40 R14: 0000000002468ace R15: 00000000000742d2
+[  859.590804]  </TASK>
+[  860.594080] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  860.594179] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3309, name: sbstress
+[  860.594179] preempt_count: 1, expected: 0
+[  860.594179] RCU nest depth: 0, expected: 0
+[  860.594179] INFO: lockdep is turned off.
+[  860.609740] CPU: 0 UID: 0 PID: 3309 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  860.609752] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  860.609754] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  860.609758] Call Trace:
+[  860.609764]  <TASK>
+[  860.609768]  dump_stack_lvl+0x5d/0x80
+[  860.609779]  __might_resched.cold+0x1a7/0x21f
+[  860.609786]  ? __pfx___might_resched+0x10/0x10
+[  860.609792]  ? lock_acquire+0x2c0/0x300
+[  860.609798]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  860.609802]  __might_fault+0x61/0x140
+[  860.609808]  _copy_to_user+0x22/0x70
+[  860.609815]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  860.609823]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  860.609828]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  860.609832]  ? __pte_offset_map+0x42/0x210
+[  860.609836]  ? selinux_file_permission+0x3bf/0x530
+[  860.609841]  ? lock_release+0x24f/0x300
+[  860.609847]  vfs_read+0x16c/0xb10
+[  860.609854]  ? __pfx_vfs_read+0x10/0x10
+[  860.609858]  ? mas_walk+0x53/0x710
+[  860.609867]  ksys_read+0x17d/0x200
+[  860.609870]  ? __pfx_ksys_read+0x10/0x10
+[  860.609874]  ? do_syscall_64+0x87/0x6a0
+[  860.609879]  do_syscall_64+0xf3/0x6a0
+[  860.609883]  ? exc_page_fault+0xa2/0xc0
+[  860.609888]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  860.609893] RIP: 0033:0x7fd197427a61
+[  860.609899] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  860.609903] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  860.609909] RAX: ffffffffffffffda RBX: 3330746f0a8b4c42 RCX: 00007fd197427a61
+[  860.609912] RDX: 000000000000009c RSI: 00005580c46972b0 RDI: 0000000000000003
+[  860.609915] RBP: 00005580c46972b0 R08: 000000000000003f R09: 0000000000075bdd
+[  860.609917] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  860.609919] R13: 000000000000009c R14: 0000000000000034 R15: 0000000000000000
+[  860.609924]  </TASK>
+[  861.599346] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  861.600164] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3313, name: sbstress
+[  861.600164] preempt_count: 1, expected: 0
+[  861.600164] RCU nest depth: 0, expected: 0
+[  861.600164] INFO: lockdep is turned off.
+[  861.614576] CPU: 2 UID: 0 PID: 3313 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  861.614586] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  861.614588] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  861.614591] Call Trace:
+[  861.614597]  <TASK>
+[  861.614601]  dump_stack_lvl+0x5d/0x80
+[  861.614612]  __might_resched.cold+0x1a7/0x21f
+[  861.614617]  ? preempt_schedule+0x49/0x80
+[  861.614625]  ? __pfx___might_resched+0x10/0x10
+[  861.614631]  ? do_raw_spin_lock+0x123/0x260
+[  861.614636]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  861.614640]  __might_fault+0x61/0x140
+[  861.614646]  _copy_from_user+0x26/0xa0
+[  861.614655]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  861.614663]  ? __pfx___fsnotify_parent+0x10/0x10
+[  861.614669]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  861.614673]  ? __resched_curr+0x44e/0x730
+[  861.614678]  ? update_curr+0x6f/0x2f0
+[  861.614683]  ? selinux_file_permission+0x3bf/0x530
+[  861.614689]  vfs_write+0x1c6/0x1000
+[  861.614727]  ? finish_task_switch.isra.0+0x124/0x530
+[  861.614737]  ? __pfx_vfs_write+0x10/0x10
+[  861.614742]  ? _raw_spin_unlock+0x1e/0x40
+[  861.614747]  ? finish_task_switch.isra.0+0x124/0x530
+[  861.614750]  ? finish_task_switch.isra.0+0xea/0x530
+[  861.614754]  ? __schedule+0x1ae6/0x42a0
+[  861.614761]  ksys_write+0x17d/0x200
+[  861.614765]  ? __pfx_ksys_write+0x10/0x10
+[  861.614769]  ? do_syscall_64+0x87/0x6a0
+[  861.614773]  do_syscall_64+0xf3/0x6a0
+[  861.614778]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  861.614783] RIP: 0033:0x7fd197428574
+[  861.614789] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  861.614793] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  861.614799] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  861.614802] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  861.614804] RBP: 0000000000000034 R08: 0000000000000096 R09: 0000000000000002
+[  861.614806] R10: 0000000000000000 R11: 0000000000000202 R12: 0000000035078c9e
+[  861.614809] R13: 00007fff51f3fa40 R14: 0000000002468ace R15: 000000000008334a
+[  861.614814]  </TASK>
+[  862.602769] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  862.603672] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3309, name: sbstress
+[  862.603672] preempt_count: 1, expected: 0
+[  862.603672] RCU nest depth: 0, expected: 0
+[  862.619131] INFO: lockdep is turned off.
+[  862.620029] CPU: 0 UID: 0 PID: 3309 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  862.620029] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  862.620029] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  862.620029] Call Trace:
+[  862.620029]  <TASK>
+[  862.620029]  dump_stack_lvl+0x5d/0x80
+[  862.620029]  __might_resched.cold+0x1a7/0x21f
+[  862.620029]  ? __pfx___might_resched+0x10/0x10
+[  862.620029]  ? lock_acquire+0x2c0/0x300
+[  862.620029]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  862.620029]  __might_fault+0x61/0x140
+[  862.620029]  _copy_to_user+0x22/0x70
+[  862.620029]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  862.620029]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  862.620029]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  862.620029]  ? __pte_offset_map+0x42/0x210
+[  862.620029]  ? selinux_file_permission+0x3bf/0x530
+[  862.620029]  ? lock_release+0x24f/0x300
+[  862.620029]  vfs_read+0x16c/0xb10
+[  862.620029]  ? __pfx_vfs_read+0x10/0x10
+[  862.620029]  ? mas_walk+0x53/0x710
+[  862.620029]  ksys_read+0x17d/0x200
+[  862.620029]  ? __pfx_ksys_read+0x10/0x10
+[  862.620029]  ? do_syscall_64+0x87/0x6a0
+[  862.620029]  do_syscall_64+0xf3/0x6a0
+[  862.620029]  ? exc_page_fault+0xa2/0xc0
+[  862.620029]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  862.620029] RIP: 0033:0x7fd197427a61
+[  862.620029] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  862.620029] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  862.620029] RAX: ffffffffffffffda RBX: d2c44171b5571845 RCX: 00007fd197427a61
+[  862.620029] RDX: 0000000000000138 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  862.620029] RBP: 00005580c46972b0 R08: 0000000000000007 R09: 000000000008bae2
+[  862.620029] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  862.620029] R13: 0000000000000138 R14: 0000000000000034 R15: 0000000000000000
+[  862.620029]  </TASK>
+[  863.602860] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  863.603751] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3313, name: sbstress
+[  863.603751] preempt_count: 1, expected: 0
+[  863.603751] RCU nest depth: 0, expected: 0
+[  863.603751] INFO: lockdep is turned off.
+[  863.603751] CPU: 2 UID: 0 PID: 3313 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  863.603751] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  863.603751] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  863.603751] Call Trace:
+[  863.603751]  <TASK>
+[  863.603751]  dump_stack_lvl+0x5d/0x80
+[  863.603751]  __might_resched.cold+0x1a7/0x21f
+[  863.603751]  ? preempt_schedule+0x49/0x80
+[  863.603751]  ? __pfx___might_resched+0x10/0x10
+[  863.603751]  ? do_raw_spin_lock+0x123/0x260
+[  863.603751]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  863.603751]  __might_fault+0x61/0x140
+[  863.603751]  _copy_from_user+0x26/0xa0
+[  863.603751]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  863.603751]  ? __pfx___fsnotify_parent+0x10/0x10
+[  863.603751]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  863.603751]  ? finish_task_switch.isra.0+0x124/0x530
+[  863.603751]  ? finish_task_switch.isra.0+0xea/0x530
+[  863.603751]  ? selinux_file_permission+0x3bf/0x530
+[  863.603751]  vfs_write+0x1c6/0x1000
+[  863.603751]  ? do_raw_spin_lock+0x123/0x260
+[  863.603751]  ? lock_acquire+0x2c0/0x300
+[  863.603751]  ? __pfx_vfs_write+0x10/0x10
+[  863.603751]  ? lock_release+0x24f/0x300
+[  863.603751]  ? __schedule+0x1a02/0x42a0
+[  863.603751]  ? trace_hardirqs_on+0x19/0x1a0
+[  863.603751]  ? __schedule+0x1ae6/0x42a0
+[  863.603751]  ? trace_hardirqs_on+0x19/0x1a0
+[  863.603751]  ksys_write+0x17d/0x200
+[  863.603751]  ? __pfx_ksys_write+0x10/0x10
+[  863.603751]  ? do_syscall_64+0x87/0x6a0
+[  863.603751]  do_syscall_64+0xf3/0x6a0
+[  863.603751]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  863.603751] RIP: 0033:0x7fd197428574
+[  863.603751] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  863.603751] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  863.603751] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  863.603751] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  863.603751] RBP: 0000000000000034 R08: 0000000000000096 R09: 0000000000000002
+[  863.603751] R10: 0000000000000000 R11: 0000000000000202 R12: 0000000034ee9576
+[  863.603751] R13: 00007fff51f3fa40 R14: 0000000002468ace R15: 000000000009a7a2
+[  863.603751]  </TASK>
+[  864.605569] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  864.606508] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3310, name: sbstress
+[  864.606508] preempt_count: 1, expected: 0
+[  864.606508] RCU nest depth: 0, expected: 0
+[  864.606508] INFO: lockdep is turned off.
+[  864.606508] CPU: 0 UID: 0 PID: 3310 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  864.606508] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  864.606508] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  864.606508] Call Trace:
+[  864.606508]  <TASK>
+[  864.606508]  dump_stack_lvl+0x5d/0x80
+[  864.606508]  __might_resched.cold+0x1a7/0x21f
+[  864.606508]  ? __pfx___might_resched+0x10/0x10
+[  864.606508]  ? lock_acquire+0x2c0/0x300
+[  864.606508]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  864.606508]  __might_fault+0x61/0x140
+[  864.606508]  _copy_to_user+0x22/0x70
+[  864.606508]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  864.606508]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  864.606508]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  864.606508]  ? __pte_offset_map+0x42/0x210
+[  864.606508]  ? selinux_file_permission+0x3bf/0x530
+[  864.606508]  ? lock_release+0x24f/0x300
+[  864.606508]  vfs_read+0x16c/0xb10
+[  864.606508]  ? __pfx_vfs_read+0x10/0x10
+[  864.606508]  ? mas_walk+0x53/0x710
+[  864.606508]  ksys_read+0x17d/0x200
+[  864.606508]  ? __pfx_ksys_read+0x10/0x10
+[  864.606508]  ? do_syscall_64+0x87/0x6a0
+[  864.606508]  do_syscall_64+0xf3/0x6a0
+[  864.606508]  ? exc_page_fault+0xa2/0xc0
+[  864.606508]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  864.606508] RIP: 0033:0x7fd197427a61
+[  864.606508] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  864.606508] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  864.606508] RAX: ffffffffffffffda RBX: 195377712da7ddea RCX: 00007fd197427a61
+[  864.606508] RDX: 000000000000009c RSI: 00005580c46972b0 RDI: 0000000000000003
+[  864.606508] RBP: 00005580c46972b0 R08: 0000000000000003 R09: 00000000000a0849
+[  864.606508] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  864.606508] R13: 000000000000009c R14: 0000000000000034 R15: 0000000000000000
+[  864.606508]  </TASK>
+[  865.615795] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  865.616704] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3311, name: sbstress
+[  865.616704] preempt_count: 1, expected: 0
+[  865.629708] RCU nest depth: 0, expected: 0
+[  865.629708] INFO: lockdep is turned off.
+[  865.629708] CPU: 1 UID: 0 PID: 3311 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  865.629708] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  865.629708] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  865.629708] Call Trace:
+[  865.629708]  <TASK>
+[  865.629708]  dump_stack_lvl+0x5d/0x80
+[  865.629708]  __might_resched.cold+0x1a7/0x21f
+[  865.629708]  ? __pfx___might_resched+0x10/0x10
+[  865.629708]  ? lock_acquire+0x2c0/0x300
+[  865.629708]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  865.629708]  __might_fault+0x61/0x140
+[  865.629708]  _copy_to_user+0x22/0x70
+[  865.629708]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  865.629708]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  865.629708]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  865.629708]  ? selinux_file_permission+0x3bf/0x530
+[  865.629708]  vfs_read+0x16c/0xb10
+[  865.629708]  ? __pfx_vfs_read+0x10/0x10
+[  865.629708]  ? mas_walk+0x53/0x710
+[  865.629708]  ksys_read+0x17d/0x200
+[  865.629708]  ? __pfx_ksys_read+0x10/0x10
+[  865.629708]  ? do_syscall_64+0x87/0x6a0
+[  865.629708]  do_syscall_64+0xf3/0x6a0
+[  865.629708]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  865.629708] RIP: 0033:0x7fd197427a61
+[  865.629708] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  865.629708] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  865.629708] RAX: ffffffffffffffda RBX: d2a3edde67ae9216 RCX: 00007fd197427a61
+[  865.629708] RDX: 000000000000016c RSI: 00005580c46972b0 RDI: 0000000000000003
+[  865.629708] RBP: 00005580c46972b0 R08: 000000000000003f R09: 00000000000b0a0d
+[  865.629708] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  865.629708] R13: 000000000000016c R14: 0000000000000034 R15: 0000000000000000
+[  865.629708]  </TASK>
+[  866.627548] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:201
+[  866.628494] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3308, name: sbstress
+[  866.628494] preempt_count: 1, expected: 0
+[  866.628494] RCU nest depth: 0, expected: 0
+[  866.628494] INFO: lockdep is turned off.
+[  866.628494] CPU: 2 UID: 0 PID: 3308 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  866.628494] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  866.628494] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  866.628494] Call Trace:
+[  866.628494]  <TASK>
+[  866.628494]  dump_stack_lvl+0x5d/0x80
+[  866.628494]  __might_resched.cold+0x1a7/0x21f
+[  866.628494]  ? __pfx___might_resched+0x10/0x10
+[  866.628494]  ? lock_acquire+0x2c0/0x300
+[  866.628494]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  866.628494]  __might_fault+0x61/0x140
+[  866.628494]  _copy_to_user+0x22/0x70
+[  866.628494]  sbpipe_read+0x3d7/0x660 [sbpipe]
+[  866.628494]  ? __pfx_sbpipe_read+0x10/0x10 [sbpipe]
+[  866.628494]  ? __pfx_autoremove_wake_function+0x10/0x10
+[  866.628494]  ? selinux_file_permission+0x3bf/0x530
+[  866.628494]  ? sched_clock_cpu+0x133/0x570
+[  866.628494]  vfs_read+0x16c/0xb10
+[  866.628494]  ? finish_task_switch.isra.0+0x124/0x530
+[  866.628494]  ? __pfx_vfs_read+0x10/0x10
+[  866.628494]  ? _raw_spin_unlock+0x1e/0x40
+[  866.628494]  ? finish_task_switch.isra.0+0x124/0x530
+[  866.628494]  ? finish_task_switch.isra.0+0xea/0x530
+[  866.628494]  ? __schedule+0x1ae6/0x42a0
+[  866.628494]  ? lapic_next_event+0x10/0x20
+[  866.628494]  ksys_read+0x17d/0x200
+[  866.628494]  ? __pfx_ksys_read+0x10/0x10
+[  866.628494]  ? do_syscall_64+0x87/0x6a0
+[  866.628494]  do_syscall_64+0xf3/0x6a0
+[  866.628494]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  866.628494] RIP: 0033:0x7fd197427a61
+[  866.628494] Code: 00 48 8b 15 b9 73 0e 00 f7 d8 64 89 02 b8 ff ff ff ff eb bd e8 40 c4 01 00 f3 0f 1e fa 80 3d e5 f5 0e 00 00 74 13 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 4f c3 66 0f 1f 44 00 00 55 48 89 e5 48 83 ec
+[  866.628494] RSP: 002b:00007fff51f3f9d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[  866.628494] RAX: ffffffffffffffda RBX: 7b487453d288ee9d RCX: 00007fd197427a61
+[  866.628494] RDX: 0000000000000138 RSI: 00005580c46972b0 RDI: 0000000000000003
+[  866.628494] RBP: 00005580c46972b0 R08: 0000000000000007 R09: 00000000000ba90a
+[  866.628494] R10: 0000000053425052 R11: 0000000000000246 R12: 00005580c4699300
+[  866.628494] R13: 0000000000000138 R14: 0000000000000034 R15: 0000000000000000
+[  866.628494]  </TASK>
+[  867.627504] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  867.628402] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3315, name: sbstress
+[  867.628402] preempt_count: 1, expected: 0
+[  867.628402] RCU nest depth: 0, expected: 0
+[  867.628402] INFO: lockdep is turned off.
+[  867.628402] CPU: 0 UID: 0 PID: 3315 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  867.628402] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  867.628402] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  867.628402] Call Trace:
+[  867.628402]  <TASK>
+[  867.628402]  dump_stack_lvl+0x5d/0x80
+[  867.628402]  __might_resched.cold+0x1a7/0x21f
+[  867.628402]  ? preempt_schedule+0x49/0x80
+[  867.628402]  ? __pfx___might_resched+0x10/0x10
+[  867.628402]  ? do_raw_spin_lock+0x123/0x260
+[  867.628402]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  867.628402]  __might_fault+0x61/0x140
+[  867.628402]  _copy_from_user+0x26/0xa0
+[  867.628402]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  867.628402]  ? __pfx___fsnotify_parent+0x10/0x10
+[  867.628402]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  867.628402]  ? __resched_curr+0x44e/0x730
+[  867.628402]  ? update_curr+0x6f/0x2f0
+[  867.628402]  ? selinux_file_permission+0x3bf/0x530
+[  867.628402]  vfs_write+0x1c6/0x1000
+[  867.628402]  ? finish_task_switch.isra.0+0x124/0x530
+[  867.628402]  ? __pfx_vfs_write+0x10/0x10
+[  867.628402]  ? _raw_spin_unlock+0x1e/0x40
+[  867.628402]  ? finish_task_switch.isra.0+0x124/0x530
+[  867.628402]  ? finish_task_switch.isra.0+0xea/0x530
+[  867.628402]  ? __schedule+0x1ae6/0x42a0
+[  867.628402]  ksys_write+0x17d/0x200
+[  867.628402]  ? __pfx_ksys_write+0x10/0x10
+[  867.628402]  ? do_syscall_64+0x87/0x6a0
+[  867.628402]  do_syscall_64+0xf3/0x6a0
+[  867.628402]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  867.628402] RIP: 0033:0x7fd197428574
+[  867.628402] Code: c7 00 16 00 00 00 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d d5 ea 0e 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[  867.628402] RSP: 002b:00007fff51f3fa08 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  867.628402] RAX: ffffffffffffffda RBX: 0000000000000034 RCX: 00007fd197428574
+[  867.628402] RDX: 0000000000000034 RSI: 00007fff51f3fa40 RDI: 0000000000000003
+[  867.628402] RBP: 0000000000000034 R08: 0000000000000094 R09: 0000000000000004
+[  867.628402] R10: 0000000000000000 R11: 0000000000000202 R12: 0000000032da6f9a
+[  867.628402] R13: 00007fff51f3fa40 R14: 00000000048d159c R15: 00000000000bf838
+[  867.628402]  </TASK>
+[  868.561755] sbpipe-test: END run-20261223-115300/T18
+[  868.671977] sbpipe-test: BEGIN run-20261223-115300/T19
+[  868.739265] BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169
+[  868.751848] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 3358, name: sbstress
+[  868.752610] preempt_count: 1, expected: 0
+[  868.768934] RCU nest depth: 0, expected: 0
+[  868.769875] INFO: lockdep is turned off.
+[  868.769875] CPU: 2 UID: 0 PID: 3358 Comm: sbstress Tainted: G        W  O        7.0.14-sbpipe #1 PREEMPT(full) 
+[  868.769875] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  868.769875] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+[  868.769875] Call Trace:
+[  868.769875]  <TASK>
+[  868.769875]  dump_stack_lvl+0x5d/0x80
+[  868.769875]  __might_resched.cold+0x1a7/0x21f
+[  868.769875]  ? __pfx___might_resched+0x10/0x10
+[  868.769875]  ? do_raw_spin_lock+0x123/0x260
+[  868.769875]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[  868.769875]  __might_fault+0x61/0x140
+[  868.769875]  _copy_from_user+0x26/0xa0
+[  868.769875]  sbpipe_write+0x31d/0x530 [sbpipe]
+[  868.769875]  ? __pfx_sbpipe_write+0x10/0x10 [sbpipe]
+[  868.769875]  ? selinux_file_permission+0x3bf/0x530
+[  868.769875]  ? kasan_quarantine_put+0xdd/0x220
+[  868.769875]  vfs_write+0x1c6/0x1000
+[  868.769875]  ? do_sys_openat2+0xf8/0x170
+[  868.769875]  ? kmem_cache_free+0xf2/0x4f0
+[  868.769875]  ? __pfx_vfs_write+0x10/0x10
+[  868.769875]  ? lock_acquire+0x2c0/0x300
+[  868.769875]  ? do_sys_openat2+0xf8/0x170
+[  868.769875]  ? lock_release+0x24f/0x300
+[  868.769875]  ? __fget_files+0x1af/0x2f0
+[  868.769875]  ksys_write+0x17d/0x200
+[  868.769875]  ? __pfx_ksys_write+0x10/0x10
+[  868.769875]  ? exit_to_user_mode_loop+0x2ef/0x490
+[  868.769875]  ? do_syscall_64+0x87/0x6a0
+[  868.769875]  do_syscall_64+0xf3/0x6a0
+[  868.769875]  ? exc_page_fault+0xa2/0xc0
+[  868.769875]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  868.769875] RIP: 0033:0x7f48ba55d5ad
+[  868.769875] Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 a8 bf f7 ff 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 ff bf f7 ff 48 8b
+[  868.769875] RSP: 002b:00007f48b5c3bdd0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[  868.769875] RAX: ffffffffffffffda RBX: 000000000000001a RCX: 00007f48ba55d5ad
+[  868.769875] RDX: 000000000000001a RSI: 00007f48b5c3be30 RDI: 0000000000000004
+[  868.769875] RBP: 00007f48b5c3bdf0 R08: 0000000000000000 R09: 0048429d5506ba2d
+[  868.769875] R10: 0000000000000000 R11: 0000000000000293 R12: 000000009e377e3d
+[  868.769875] R13: 00007f48b5c3be30 R14: 0048429d5506ba2d R15: 0000000000000000
+[  868.769875]  </TASK>
+[  904.002103] sbpipe-test: END run-20261223-115300/T19
+[  904.139328] sbpipe-test: BEGIN run-20261223-115300/T20
+[  904.236635] sbpipe: unloaded
+[  914.681136] sbpipe-test: END run-20261223-115300/T20
+[  914.799364] sbpipe-test: BEGIN run-20261223-115300/T21
+[  914.983909] sbpipe-test: END run-20261223-115300/T21
+[  915.130813] sbpipe-test: END run-20261223-115300
