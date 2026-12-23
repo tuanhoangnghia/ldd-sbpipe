@@ -492,7 +492,7 @@ static int t_read_block(void)
     EXPECT(op_sleeping(&o), "buffer rong, con 1 writer: read() chua tra ve sau 300 ms, thread state=%c",
            task_state(o.tid));
     t0 = now_ms();
-    EXPECT(write(w, "wake", 4) == 4, "ghi \"wake\" tu tien trinh khac");
+    EXPECT(write(w, "wake", 4) == 4, "ghi \"wake\" tu thread khac");
     EXPECT(op_wait(&o, 2000) && o.ret == 4 && !memcmp(b, "wake", 4),
            "read() thuc day sau %.1f ms, tra ve %zd byte \"%.4s\"", o.t_end - t0, o.ret, b);
     close(w);
@@ -586,7 +586,7 @@ static int t_write_block(void)
     msleep(300);
     EXPECT(op_sleeping(&o), "buffer day: write(10) chua tra ve sau 300 ms, state=%c", task_state(o.tid));
     t0 = now_ms();
-    EXPECT(read(r, out, 10) == 10, "tien trinh khac doc 10 byte");
+    EXPECT(read(r, out, 10) == 10, "thread khac doc 10 byte");
     EXPECT(op_wait(&o, 2000) && o.ret == 10, "write() thuc day sau %.1f ms, tra ve %zd", o.t_end - t0, o.ret);
     n = read_all_nb(r, out, CAP + 16);
     EXPECT(n == CAP && !memcmp(out + CAP - 10, "0123456789", 10), "10 byte moi nam cuoi buffer");
@@ -907,7 +907,7 @@ static int t_nolockhold(void)
     if (!op_wait(&q, 1000))
         EXPECT(false, "read(10) bi chan qua 1000 ms trong khi writer ngu: lock khong duoc nha");
     EXPECT(q.ret == 10,
-           "trong khi writer ngu, read(10) cua tien trinh khac xong sau %.2f ms (lock da duoc nha)", q.t_end - t0);
+           "trong khi writer ngu, read(10) cua thread khac xong sau %.2f ms (lock da duoc nha)", q.t_end - t0);
     EXPECT(op_wait(&o, 2000) && o.ret == 10, "writer duoc danh thuc, write() = %zd", o.ret);
     t0 = now_ms();
     ev = poll_now(r, POLLIN | POLLOUT);

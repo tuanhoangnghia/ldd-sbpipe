@@ -96,6 +96,11 @@ run_test() {
 
 t01_nodes() {
     local major ok=0 n
+    [ -e /sys/module/sbpipe ] && { echo "  FAIL: module da nap truoc khi test"; return 1; }
+    ls /dev/sbpipe* >/dev/null 2>&1 && { echo "  FAIL: /dev/sbpipe* da co truoc khi nap module"; return 1; }
+    echo "  ok:   truoc khi nap: chua co module, chua co /dev/sbpipe*"
+    load || { echo "  FAIL: insmod"; return 1; }
+    echo "  ok:   insmod thanh cong"
     major=$(awk '$2=="sbpipe"{print $1}' /proc/devices)
     [ -n "$major" ] && echo "  ok:   /proc/devices: sbpipe major=$major (cap phat dong)" || { echo "  FAIL: khong co sbpipe trong /proc/devices"; ok=1; }
     for n in 0 1; do
@@ -131,7 +136,7 @@ t02_capacity() {
 }
 
 t20_rmmod() {
-    local pid ok=0 out
+    local ok=0 out leaks
     exec 7<>/dev/sbpipe0                       # giu mot file dang mo
     echo "  ok:   mo /dev/sbpipe0 (fd 7), refcnt=$(cat /sys/module/sbpipe/refcnt)"
     if out=$(rmmod sbpipe 2>&1); then
@@ -151,8 +156,12 @@ t20_rmmod() {
     grep -qw sbpipe /proc/devices && { echo "  FAIL: con trong /proc/devices"; ok=1; } || echo "  ok:   major da duoc tra lai (khong con trong /proc/devices)"
     if [ -w /sys/kernel/debug/kmemleak ]; then
         echo scan > /sys/kernel/debug/kmemleak; sleep 6; echo scan > /sys/kernel/debug/kmemleak
-        if grep -q sbpipe /sys/kernel/debug/kmemleak; then
-            echo "  FAIL: kmemleak bao ro ri bo nho tu sbpipe:"; grep -B2 -A12 sbpipe /sys/kernel/debug/kmemleak | head -30; ok=1
+        # Module da go nen kernel khong con in ten [sbpipe] trong backtrace, chi in dia chi
+        # tho 0xffffffffc0...: vung nho nao co dong nhu vay la do module da go cap phat.
+        # (kmemleak da duoc clear o dau lan chay)
+        leaks=$(grep -cE '^ +0x[0-9a-f]+$|\[sbpipe\]' /sys/kernel/debug/kmemleak)
+        if [ "$leaks" -ne 0 ]; then
+            echo "  FAIL: kmemleak bao ro ri bo nho tu sbpipe:"; head -40 /sys/kernel/debug/kmemleak; ok=1
         else
             echo "  ok:   kmemleak: khong co vung nho nao cua sbpipe bi ro ri"
         fi
@@ -189,8 +198,7 @@ if [ -w /sys/kernel/debug/kmemleak ]; then
     echo scan > /sys/kernel/debug/kmemleak; echo clear > /sys/kernel/debug/kmemleak
 fi
 kmsg "BEGIN $RUN_ID"
-load || { echo "khong nap duoc module"; exit 1; }
-CAP=$(cap_now)
+rmmod sbpipe 2>/dev/null                   # T01 bat dau khi module chua nap
 
 run_test T01 "Cau truc 1,2"       "nap module, tu tao /dev/sbpipe0 va /dev/sbpipe1"   20  t01_nodes
 run_test T02 "Cau truc 3"         "capacity: mac dinh 4096, tham so, gia tri sai"     60  t02_capacity
